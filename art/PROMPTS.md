@@ -5,7 +5,7 @@ Copy a whole code block and paste it. Every prompt is self-contained. File names
 **Order that gives the most consistent results**
 
 1. Generate the four full-set mockups (1.1) first and pick the ones you like.
-2. Attach the winning full-set image as a reference for that tier's piece mockups (1.2), model reference sheets (3) and icons (2.1).
+2. Attach the winning full-set image as a reference for that tier's piece sheet (1.2), model reference sheets (3) and icons (2.1).
 3. Attach `ArcDriller/gallery/items.png` when making chip icons, so they match the Arc Driller chips.
 
 **Notes**
@@ -75,229 +75,83 @@ The armor is real 3D geometry that stands off the body: raised plates, protrudin
 Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
 ```
 
-### 1.2 Individual pieces
+### 1.2 Piece sheets
+
+One sheet per tier with all four pieces. If the generator has a transparent background option, turn it on.
 
 
-#### I Spark: helmet
+#### I Spark: all four pieces
 
-`mockups/spark_helmet.png` · 1536x1024
+`mockups/spark_pieces.png` · 2048x2048, transparent PNG
+
+Attach: `mockups/spark_set.png`
 
 ```text
-Product concept render of a single piece of armor, helmet only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
+Concept sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no panels, no borders, no text. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Each row shows that piece three times at the same scale: front, back, three-quarter. Columns line up, with clear empty space between every render so each one can be cropped out on its own.
 
-The piece: an open-face iron cap with a riveted brow band, a single copper coil on the left temple and one small cyan lamp on the brow.
+Helmet: an open-face iron cap with a riveted brow band, a single copper coil on the left temple and one small cyan lamp on the brow.
+Chestplate: an iron breastplate with a round copper coil set in the sternum around a small cyan cell, leather-like straps, square iron shoulder caps, a flat battery box on the back.
+Leggings: an iron belt with a copper buckle coil, strapped iron thigh plates and knee caps, copper wire running down the outer seam.
+Boots: heavy iron work boots with a copper band at the ankle, toe plate and one cyan contact dot on each outer side.
 Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
+Every piece has one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in. Glow stays on the armor itself, with no halo spilling into the transparent area.
 
 Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
 ```
 
-#### I Spark: chestplate
+#### II Arc: all four pieces
 
-`mockups/spark_chestplate.png` · 1536x1024
+`mockups/arc_pieces.png` · 2048x2048, transparent PNG
 
-```text
-Product concept render of a single piece of armor, chestplate only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: an iron breastplate with a round copper coil set in the sternum around a small cyan cell, leather-like straps, square iron shoulder caps, a flat battery box on the back.
-Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### I Spark: leggings
-
-`mockups/spark_leggings.png` · 1536x1024
+Attach: `mockups/arc_set.png`
 
 ```text
-Product concept render of a single piece of armor, leggings only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
+Concept sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no panels, no borders, no text. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Each row shows that piece three times at the same scale: front, back, three-quarter. Columns line up, with clear empty space between every render so each one can be cropped out on its own.
 
-The piece: an iron belt with a copper buckle coil, strapped iron thigh plates and knee caps, copper wire running down the outer seam.
-Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### I Spark: boots
-
-`mockups/spark_boots.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, boots only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: heavy iron work boots with a copper band at the ankle, toe plate and one cyan contact dot on each outer side.
-Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### II Arc: helmet
-
-`mockups/arc_helmet.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, helmet only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: a closed helmet with a narrow horizontal cyan visor slit, gold brow trim and a ribbed copper coil drum on each ear.
+Helmet: a closed helmet with a narrow horizontal cyan visor slit, gold brow trim and a ribbed copper coil drum on each ear.
+Chestplate: a layered gunmetal cuirass with a diamond-glass reactor window in the chest, gold-edged pauldrons, two ribbed copper coil stacks on the back joined by a cyan conduit.
+Leggings: segmented gunmetal leg armor with gold knee hinges, a coil pack on each hip and a continuous cyan conduit down each outer thigh.
+Boots: armored gunmetal boots with gold toe caps, a ring coil around each ankle and a cyan strip along each sole.
 Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
+Every piece has one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in. Glow stays on the armor itself, with no halo spilling into the transparent area.
 
 Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
 ```
 
-#### II Arc: chestplate
+#### III Storm: all four pieces
 
-`mockups/arc_chestplate.png` · 1536x1024
+`mockups/storm_pieces.png` · 2048x2048, transparent PNG
 
-```text
-Product concept render of a single piece of armor, chestplate only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: a layered gunmetal cuirass with a diamond-glass reactor window in the chest, gold-edged pauldrons, two ribbed copper coil stacks on the back joined by a cyan conduit.
-Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### II Arc: leggings
-
-`mockups/arc_leggings.png` · 1536x1024
+Attach: `mockups/storm_set.png`
 
 ```text
-Product concept render of a single piece of armor, leggings only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
+Concept sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no panels, no borders, no text. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Each row shows that piece three times at the same scale: front, back, three-quarter. Columns line up, with clear empty space between every render so each one can be cropped out on its own.
 
-The piece: segmented gunmetal leg armor with gold knee hinges, a coil pack on each hip and a continuous cyan conduit down each outer thigh.
-Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### II Arc: boots
-
-`mockups/arc_boots.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, boots only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: armored gunmetal boots with gold toe caps, a ring coil around each ankle and a cyan strip along each sole.
-Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### III Storm: helmet
-
-`mockups/storm_helmet.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, helmet only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: a full heavy helmet with a V-shaped cyan visor, two short lightning-rod fins swept back from the temples and frosted cryo coils along the jaw.
+Helmet: a full heavy helmet with a V-shaped cyan visor, two short lightning-rod fins swept back from the temples and frosted cryo coils along the jaw.
+Chestplate: a thick blackened cuirass with an armored reactor behind a slatted cyan window, stepped pauldrons topped with rod fins, two frosted cryo coil cylinders on the back with a capacitor spine between them.
+Leggings: heavy overlapping leg plates with cryo coil cylinders on the outer thighs, bronze knee bolts and branching cyan conduits.
+Boots: massive grounded boots with a frosted coil ring at each ankle, copper grounding spikes on the heels and cyan vents on the sides.
 Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
+Every piece has one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in. Glow stays on the armor itself, with no halo spilling into the transparent area.
 
 Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
 ```
 
-#### III Storm: chestplate
+#### IV Singularity: all four pieces
 
-`mockups/storm_chestplate.png` · 1536x1024
+`mockups/singularity_pieces.png` · 2048x2048, transparent PNG
 
-```text
-Product concept render of a single piece of armor, chestplate only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: a thick blackened cuirass with an armored reactor behind a slatted cyan window, stepped pauldrons topped with rod fins, two frosted cryo coil cylinders on the back with a capacitor spine between them.
-Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### III Storm: leggings
-
-`mockups/storm_leggings.png` · 1536x1024
+Attach: `mockups/singularity_set.png`
 
 ```text
-Product concept render of a single piece of armor, leggings only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
+Concept sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no panels, no borders, no text. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Each row shows that piece three times at the same scale: front, back, three-quarter. Columns line up, with clear empty space between every render so each one can be cropped out on its own.
 
-The piece: heavy overlapping leg plates with cryo coil cylinders on the outer thighs, bronze knee bolts and branching cyan conduits.
-Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### III Storm: boots
-
-`mockups/storm_boots.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, boots only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: massive grounded boots with a frosted coil ring at each ankle, copper grounding spikes on the heels and cyan vents on the sides.
-Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### IV Singularity: helmet
-
-`mockups/singularity_helmet.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, helmet only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: a sleek faceted helmet with a wraparound cyan visor, a purple singularity lens set in the forehead and a broken halo of three star-white shards behind the crown.
+Helmet: a sleek faceted helmet with a wraparound cyan visor, a purple singularity lens set in the forehead and a broken halo of three star-white shards behind the crown.
+Chestplate: a faceted void-black cuirass with a large purple singularity lens in the chest held by a gold bezel and ringed by cyan arc, shard pauldrons, two folded arc-thruster nozzles on the back.
+Leggings: close-fitting faceted leg armor with a small singularity lens on each knee, star-white edge lines and cyan arc channels spiraling down to the calf.
+Boots: faceted void-black boots with gold ankle bezels, a purple lens on each instep and a round arc-thruster nozzle built into each heel and sole.
 Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### IV Singularity: chestplate
-
-`mockups/singularity_chestplate.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, chestplate only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: a faceted void-black cuirass with a large purple singularity lens in the chest held by a gold bezel and ringed by cyan arc, shard pauldrons, two folded arc-thruster nozzles on the back.
-Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### IV Singularity: leggings
-
-`mockups/singularity_leggings.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, leggings only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: close-fitting faceted leg armor with a small singularity lens on each knee, star-white edge lines and cyan arc channels spiraling down to the calf.
-Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
-
-Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
-```
-
-#### IV Singularity: boots
-
-`mockups/singularity_boots.png` · 1536x1024
-
-```text
-Product concept render of a single piece of armor, boots only, no character wearing it, nothing else in frame. Three views of the same piece side by side at the same scale: front, back, three-quarter. Flat dark navy background #171526, soft studio light.
-
-The piece: faceted void-black boots with gold ankle bezels, a purple lens on each instep and a round arc-thruster nozzle built into each heel and sole.
-Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Include one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in.
+Every piece has one or two small empty square chip sockets with metal pin contacts, built into the plating where upgrade microchips plug in. Glow stays on the armor itself, with no halo spilling into the transparent area.
 
 Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that could be a Minecraft block model, crisp low-resolution pixel-art texturing (about 2 texels per Minecraft pixel), hand-shaded, hard edges, no smooth curves. Industrial arc-tech look shared with a handheld electric laser drill: dark gunmetal plates, ribbed copper coils, brass or gold trim, rivets, vents, small glass windows, glowing cyan (#4FE3F0) arc elements. Original design only: no Minecraft textures, no existing game or film armor, no logos, no text, no watermark.
 ```
@@ -360,351 +214,46 @@ Style: Minecraft-mod voxel armor, built only from boxes and thin cuboids that co
 ### 2.1 Armor pieces (16)
 
 
-#### I Spark: helmet
+#### All 16 armor icons on one sheet
 
-`icons/spark_helmet.png` · 16x16
+`icons/armor_sheet.png` · 1024x1024, transparent PNG (4x4 grid of 256 px cells, each a 16x16 icon at 16x scale)
 
-```text
-Minecraft-style inventory icon, pixel art, of an open-face iron cap with a riveted brow band, a single copper coil on the left temple and one small cyan lamp on the brow. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: brushed iron gray plates, copper coil accents, one cyan glow pixel cluster. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### I Spark: chestplate
-
-`icons/spark_chestplate.png` · 16x16
+Attach: the four `mockups/<tier>_set.png` images and `ArcDriller/gallery/items.png`.
 
 ```text
-Minecraft-style inventory icon, pixel art, of an iron breastplate with a round copper coil set in the sternum around a small cyan cell, leather-like straps, square iron shoulder caps, a flat battery box on the back. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: brushed iron gray plates, copper coil accents, one cyan glow pixel cluster. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
+Sprite sheet of 16 Minecraft-style inventory icons of armor, pixel art, on a fully transparent background (PNG with alpha). Grid of 4 columns and 4 rows, equal square cells, one armor piece centered in each cell in front three-quarter view, filling about 14x14 pixels. Columns from left to right: helmet, chestplate, leggings, boots. Rows from top to bottom: four armor tiers, each more advanced than the last, with the same materials across a row. No grid lines, no borders, no labels, no numbers, no text.
 
-#### I Spark: leggings
+Row 1, I Spark (brushed iron gray plates, copper coil accents, one cyan glow pixel cluster): 1. helmet: an open-face iron cap with a riveted brow band, a single copper coil on the left temple and one small cyan lamp on the brow; 2. chestplate: an iron breastplate with a round copper coil set in the sternum around a small cyan cell, leather-like straps, square iron shoulder caps, a flat battery box on the back; 3. leggings: an iron belt with a copper buckle coil, strapped iron thigh plates and knee caps, copper wire running down the outer seam; 4. boots: heavy iron work boots with a copper band at the ankle, toe plate and one cyan contact dot on each outer side.
+Row 2, II Arc (dark gunmetal plates, gold trim, ribbed copper coil, cyan conduit pixels): 1. helmet: a closed helmet with a narrow horizontal cyan visor slit, gold brow trim and a ribbed copper coil drum on each ear; 2. chestplate: a layered gunmetal cuirass with a diamond-glass reactor window in the chest, gold-edged pauldrons, two ribbed copper coil stacks on the back joined by a cyan conduit; 3. leggings: segmented gunmetal leg armor with gold knee hinges, a coil pack on each hip and a continuous cyan conduit down each outer thigh; 4. boots: armored gunmetal boots with gold toe caps, a ring coil around each ankle and a cyan strip along each sole.
+Row 3, III Storm (blackened steel plates, frosted pale-blue cryo coils, bronze bolts, cyan conduit pixels): 1. helmet: a full heavy helmet with a V-shaped cyan visor, two short lightning-rod fins swept back from the temples and frosted cryo coils along the jaw; 2. chestplate: a thick blackened cuirass with an armored reactor behind a slatted cyan window, stepped pauldrons topped with rod fins, two frosted cryo coil cylinders on the back with a capacitor spine between them; 3. leggings: heavy overlapping leg plates with cryo coil cylinders on the outer thighs, bronze knee bolts and branching cyan conduits; 4. boots: massive grounded boots with a frosted coil ring at each ankle, copper grounding spikes on the heels and cyan vents on the sides.
+Row 4, IV Singularity (void-black violet plates, star-white edges, purple lens with gold bezel, bright cyan arc pixels): 1. helmet: a sleek faceted helmet with a wraparound cyan visor, a purple singularity lens set in the forehead and a broken halo of three star-white shards behind the crown; 2. chestplate: a faceted void-black cuirass with a large purple singularity lens in the chest held by a gold bezel and ringed by cyan arc, shard pauldrons, two folded arc-thruster nozzles on the back; 3. leggings: close-fitting faceted leg armor with a small singularity lens on each knee, star-white edge lines and cyan arc channels spiraling down to the calf; 4. boots: faceted void-black boots with gold ankle bezels, a purple lens on each instep and a round arc-thruster nozzle built into each heel and sole.
 
-`icons/spark_leggings.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of an iron belt with a copper buckle coil, strapped iron thigh plates and knee caps, copper wire running down the outer seam. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: brushed iron gray plates, copper coil accents, one cyan glow pixel cluster. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### I Spark: boots
-
-`icons/spark_boots.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of heavy iron work boots with a copper band at the ankle, toe plate and one cyan contact dot on each outer side. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: brushed iron gray plates, copper coil accents, one cyan glow pixel cluster. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### II Arc: helmet
-
-`icons/arc_helmet.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of a closed helmet with a narrow horizontal cyan visor slit, gold brow trim and a ribbed copper coil drum on each ear. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: dark gunmetal plates, gold trim, ribbed copper coil, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### II Arc: chestplate
-
-`icons/arc_chestplate.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of a layered gunmetal cuirass with a diamond-glass reactor window in the chest, gold-edged pauldrons, two ribbed copper coil stacks on the back joined by a cyan conduit. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: dark gunmetal plates, gold trim, ribbed copper coil, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### II Arc: leggings
-
-`icons/arc_leggings.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of segmented gunmetal leg armor with gold knee hinges, a coil pack on each hip and a continuous cyan conduit down each outer thigh. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: dark gunmetal plates, gold trim, ribbed copper coil, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### II Arc: boots
-
-`icons/arc_boots.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of armored gunmetal boots with gold toe caps, a ring coil around each ankle and a cyan strip along each sole. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: dark gunmetal plates, gold trim, ribbed copper coil, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### III Storm: helmet
-
-`icons/storm_helmet.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of a full heavy helmet with a V-shaped cyan visor, two short lightning-rod fins swept back from the temples and frosted cryo coils along the jaw. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: blackened steel plates, frosted pale-blue cryo coils, bronze bolts, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### III Storm: chestplate
-
-`icons/storm_chestplate.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of a thick blackened cuirass with an armored reactor behind a slatted cyan window, stepped pauldrons topped with rod fins, two frosted cryo coil cylinders on the back with a capacitor spine between them. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: blackened steel plates, frosted pale-blue cryo coils, bronze bolts, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### III Storm: leggings
-
-`icons/storm_leggings.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of heavy overlapping leg plates with cryo coil cylinders on the outer thighs, bronze knee bolts and branching cyan conduits. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: blackened steel plates, frosted pale-blue cryo coils, bronze bolts, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### III Storm: boots
-
-`icons/storm_boots.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of massive grounded boots with a frosted coil ring at each ankle, copper grounding spikes on the heels and cyan vents on the sides. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: blackened steel plates, frosted pale-blue cryo coils, bronze bolts, cyan conduit pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### IV Singularity: helmet
-
-`icons/singularity_helmet.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of a sleek faceted helmet with a wraparound cyan visor, a purple singularity lens set in the forehead and a broken halo of three star-white shards behind the crown. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: void-black violet plates, star-white edges, purple lens with gold bezel, bright cyan arc pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### IV Singularity: chestplate
-
-`icons/singularity_chestplate.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of a faceted void-black cuirass with a large purple singularity lens in the chest held by a gold bezel and ringed by cyan arc, shard pauldrons, two folded arc-thruster nozzles on the back. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: void-black violet plates, star-white edges, purple lens with gold bezel, bright cyan arc pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### IV Singularity: leggings
-
-`icons/singularity_leggings.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of close-fitting faceted leg armor with a small singularity lens on each knee, star-white edge lines and cyan arc channels spiraling down to the calf. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: void-black violet plates, star-white edges, purple lens with gold bezel, bright cyan arc pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### IV Singularity: boots
-
-`icons/singularity_boots.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art, of faceted void-black boots with gold ankle bezels, a purple lens on each instep and a round arc-thruster nozzle built into each heel and sole. Front three-quarter view, one object centered, filling about 14x14 pixels. Materials: void-black violet plates, star-white edges, purple lens with gold bezel, bright cyan arc pixels. Keep the silhouette readable and drop any detail that will not survive 16 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
+Each icon is drawn on an exact 16x16 pixel grid, scaled up with no smoothing. Keep silhouettes readable and drop any detail that will not survive 16 pixels. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors per icon, no antialiasing, no gradients. Original pixel art, no Minecraft textures.
 ```
 
 ### 2.2 Chips (22)
 
-Speed, Capacity and Efficiency already have chip icons in Arc Driller. Skip those three if the armor reuses the same items.
+Speed, Capacity and Efficiency already have chip icons in Arc Driller. Ignore those three cells if the armor reuses the same items.
 
 
-#### Any piece: Protection
+#### All 22 chips on one sheet
 
-`icons/chip_protection.png` · 16x16
+`icons/chips_sheet.png` · 1536x1280, transparent PNG (6x5 grid of 256 px cells, each a 16x16 icon at 16x scale)
 
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a steel-blue heater shield, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Any piece: Fire Protection
-
-`icons/chip_fire_protection.png` · 16x16
+Attach: `ArcDriller/gallery/items.png` so the chips match the Arc Driller ones.
 
 ```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a small shield with an orange flame on it, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
+Sprite sheet of 22 Minecraft-style inventory icons, pixel art, on a fully transparent background (PNG with alpha). Grid of 6 columns and 5 rows, equal square cells, one icon centered in each cell, filled left to right. Cells left over at the end of a row stay empty. No grid lines, no borders, no labels, no numbers, no text.
 
-#### Any piece: Blast Protection
+Every icon is the same square upgrade microchip seen straight on: charcoal chip body about 10x10 pixels, pins sticking out 2 pixels from all four sides, a darker inset face in the middle. Pins are light steel gray, except chips marked (gold pins), which have gold pins and a thin gold border. Only the symbol on the face changes, drawn in about 6x6 pixels with strong contrast.
 
-`icons/chip_blast_protection.png` · 16x16
+Row 1, any piece (6 chips): 1. protection: a steel-blue heater shield; 2. fire protection: a small shield with an orange flame on it; 3. blast protection: a small shield with a red and yellow explosion burst on it; 4. projectile protection: a small shield with an arrow bouncing off it; 5. capacity: a blue battery with charge bars; 6. efficiency: a green leaf.
+Row 2, helmet (3 chips): 1. respiration: three rising light-blue air bubbles; 2. aqua affinity: a deep blue water drop with a small white pickaxe head inside; 3. night vision: an open eye with a lime-green iris.
+Row 3, chestplate (4 chips): 1. thorns: a cyan lightning bolt splitting into three outward spikes (gold pins); 2. pushback: a cyan ring with four small arrows pointing outward (gold pins); 3. flight: a pair of white wings over a cyan thruster flame (gold pins); 4. last stand: a red heart cracked by a cyan lightning bolt (gold pins).
+Row 4, leggings (4 chips): 1. swift sneak: a dark teal crouching footprint with two motion lines; 2. speed: a gold double chevron pointing right (gold pins); 3. step assist: three ascending stair steps with a cyan up arrow; 4. magnet: a red horseshoe magnet with steel tips.
+Row 5, boots (5 chips): 1. feather falling: a white feather drifting with a small down arrow; 2. depth strider: a boot print over two blue waves; 3. frost walker: a pale ice-blue snowflake; 4. soul speed: a teal wisp flame trailing sideways (gold pins); 5. jump: a lime coiled spring with an up arrow.
 
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a small shield with a red and yellow explosion burst on it, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Any piece: Projectile Protection
-
-`icons/chip_projectile_protection.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a small shield with an arrow bouncing off it, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Any piece: Capacity
-
-`icons/chip_capacity.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a blue battery with charge bars, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Any piece: Efficiency
-
-`icons/chip_efficiency.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a green leaf, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Helmet: Respiration
-
-`icons/chip_respiration.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: three rising light-blue air bubbles, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Helmet: Aqua Affinity
-
-`icons/chip_aqua_affinity.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a deep blue water drop with a small white pickaxe head inside, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Helmet: Night Vision
-
-`icons/chip_night_vision.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: an open eye with a lime-green iris, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Chestplate: Thorns
-
-`icons/chip_thorns.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, gold pins and a thin gold border sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a cyan lightning bolt splitting into three outward spikes, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Chestplate: Pushback
-
-`icons/chip_pushback.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, gold pins and a thin gold border sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a cyan ring with four small arrows pointing outward, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Chestplate: Flight
-
-`icons/chip_flight.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, gold pins and a thin gold border sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a pair of white wings over a cyan thruster flame, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Chestplate: Last Stand
-
-`icons/chip_last_stand.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, gold pins and a thin gold border sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a red heart cracked by a cyan lightning bolt, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Leggings: Swift Sneak
-
-`icons/chip_swift_sneak.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a dark teal crouching footprint with two motion lines, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Leggings: Speed
-
-`icons/chip_speed.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, gold pins and a thin gold border sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a gold double chevron pointing right, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Leggings: Step Assist
-
-`icons/chip_step_assist.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: three ascending stair steps with a cyan up arrow, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Leggings: Magnet
-
-`icons/chip_magnet.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a red horseshoe magnet with steel tips, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Boots: Feather Falling
-
-`icons/chip_feather_falling.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a white feather drifting with a small down arrow, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Boots: Depth Strider
-
-`icons/chip_depth_strider.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a boot print over two blue waves, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Boots: Frost Walker
-
-`icons/chip_frost_walker.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a pale ice-blue snowflake, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Boots: Soul Speed
-
-`icons/chip_soul_speed.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, gold pins and a thin gold border sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a teal wisp flame trailing sideways, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Boots: Jump
-
-`icons/chip_jump.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a square upgrade microchip seen straight on. Charcoal chip body about 10x10 pixels, light steel-gray pins sticking out 2 pixels from all four sides, a darker inset face in the middle. On the face: a lime coiled spring with an up arrow, drawn in about 6x6 pixels with strong contrast.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
+Each icon is drawn on an exact 16x16 pixel grid, scaled up with no smoothing. 1 px dark outline, top-left light, 3 to 4 shades per material, no antialiasing, no gradients. Original pixel art, no Minecraft textures.
 ```
 
 ### 2.3 Assembly Table parts (PROPOSALS)
@@ -712,298 +261,99 @@ Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Tran
 None of these are decided. Copper Coil, Cryo Coil, Singularity Lens, Control Board, Power Conduit, Capacitor Bank Cell and Insulated Casing already exist in Arc Driller and need no new art.
 
 
-#### Spark Plating (proposal)
+#### All 9 parts on one sheet (proposals)
 
-`icons/part_spark_plating.png` · 16x16
+`icons/parts_sheet.png` · 768x768, transparent PNG (3x3 grid of 256 px cells, each a 16x16 icon at 16x scale)
 
-```text
-Minecraft-style inventory icon, pixel art: a small stack of two riveted brushed-iron armor plates with a copper wire looped across them. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Arc Plating (proposal)
-
-`icons/part_arc_plating.png` · 16x16
+Attach: `ArcDriller/gallery/items.png` so the parts match the Arc Driller items.
 
 ```text
-Minecraft-style inventory icon, pixel art: a small stack of two dark gunmetal armor plates with gold edges and a diamond-blue inlay. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
+Sprite sheet of 9 Minecraft-style inventory icons of crafting parts, pixel art, on a fully transparent background (PNG with alpha). Grid of 3 columns and 3 rows, equal square cells, one object centered in each cell in three-quarter view, filling about 14x14 pixels. No grid lines, no borders, no labels, no numbers, no text.
 
-#### Storm Plating (proposal)
+Row 1, column 1, Spark Plating: a small stack of two riveted brushed-iron armor plates with a copper wire looped across them.
+Row 1, column 2, Arc Plating: a small stack of two dark gunmetal armor plates with gold edges and a diamond-blue inlay.
+Row 1, column 3, Storm Plating: a small stack of two blackened steel armor plates with bronze bolts and frost on the corners.
+Row 2, column 1, Singularity Plating: a small stack of two faceted void-black violet armor plates with star-white edges and a cyan seam.
+Row 2, column 2, Insulated Liner: a folded square of charcoal quilted padding with a copper thread grid.
+Row 2, column 3, Shield Emitter: a flat hexagonal emitter puck in gunmetal with a glowing cyan hex lens in the center.
+Row 3, column 1, Servo Joint: a compact armor hinge: two gunmetal brackets joined by a brass gear with a copper coil.
+Row 3, column 2, Visor Glass: a narrow curved-looking strip of cyan glass in a dark metal frame.
+Row 3, column 3, Thruster Nozzle: a short gunmetal rocket nozzle with a gold collar and a cyan glow inside the mouth.
 
-`icons/part_storm_plating.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a small stack of two blackened steel armor plates with bronze bolts and frost on the corners. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Singularity Plating (proposal)
-
-`icons/part_singularity_plating.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a small stack of two faceted void-black violet armor plates with star-white edges and a cyan seam. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Insulated Liner (proposal)
-
-`icons/part_insulated_liner.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a folded square of charcoal quilted padding with a copper thread grid. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Shield Emitter (proposal)
-
-`icons/part_shield_emitter.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a flat hexagonal emitter puck in gunmetal with a glowing cyan hex lens in the center. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Servo Joint (proposal)
-
-`icons/part_servo_joint.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a compact armor hinge: two gunmetal brackets joined by a brass gear with a copper coil. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Visor Glass (proposal)
-
-`icons/part_visor_glass.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a narrow curved-looking strip of cyan glass in a dark metal frame. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
-```
-
-#### Thruster Nozzle (proposal)
-
-`icons/part_thruster_nozzle.png` · 16x16
-
-```text
-Minecraft-style inventory icon, pixel art: a short gunmetal rocket nozzle with a gold collar and a cyan glow inside the mouth. Three-quarter view, one object centered, filling about 14x14 pixels.
-Drawn on an exact 16x16 pixel grid, scaled up to 512x512 with no smoothing. Transparent background. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors, no antialiasing, no gradients, no text. Original pixel art, no Minecraft textures.
+Each icon is drawn on an exact 16x16 pixel grid, scaled up with no smoothing. 1 px dark outline, top-left light, 3 to 4 shades per material, at most 16 colors per icon, no antialiasing, no gradients. Original pixel art, no Minecraft textures.
 ```
 
 ## 3. Model reference sheets
 
-The armor models are built in code like the drill, blocks and rifle (`scripts/detail_models.py`: cuboids with painted materials, `glows=True` on the lit boxes). These sheets are the reference for writing those boxes. Glow areas are flat mid-gray; the tintable emissive layer is painted by the script, so no glow mask images are needed.
+The armor models are built in code like the drill, blocks and rifle (`scripts/detail_models.py`: cuboids with painted materials, `glows=True` on the lit boxes). These sheets are the reference for writing those boxes, one sheet per tier. Glow areas are flat mid-gray; the tintable emissive layer is painted by the script, so no glow mask images are needed.
 
 
-#### I Spark: helmet, orthographic
+#### I Spark: all four pieces, orthographic
 
-`models/spark_helmet_base.png` · 2048x2048
+`models/spark_pieces_ortho.png` · 2048x2048, transparent PNG
 
-Attach: `mockups/spark_helmet.png`
+Attach: `mockups/spark_pieces.png`
 
 ```text
-Orthographic modeling reference sheet of one armor piece: an open-face iron cap with a riveted brow band, a single copper coil on the left temple and one small cyan lamp on the brow. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
+Orthographic modeling reference sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no grid, no borders, no text, no labels. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Four columns, the same view in each column: front, back, left side, top. True orthographic projection, no perspective, all renders of a piece at identical scale and aligned, with clear empty space between them so each can be cropped out on its own.
 
+Helmet: an open-face iron cap with a riveted brow band, a single copper coil on the left temple and one small cyan lamp on the brow.
+Chestplate: an iron breastplate with a round copper coil set in the sternum around a small cyan cell, leather-like straps, square iron shoulder caps, a flat battery box on the back.
+Leggings: an iron belt with a copper buckle coil, strapped iron thigh plates and knee caps, copper wire running down the outer seam.
+Boots: heavy iron work boots with a copper band at the ankle, toe plate and one cyan contact dot on each outer side.
 Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
+Build each piece only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, sized for Minecraft player parts (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4), with pixel-art texture at 4 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No watermark, no Minecraft textures.
 ```
 
-#### I Spark: chestplate, orthographic
+#### II Arc: all four pieces, orthographic
 
-`models/spark_chestplate_base.png` · 2048x2048
+`models/arc_pieces_ortho.png` · 2048x2048, transparent PNG
 
-Attach: `mockups/spark_chestplate.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: an iron breastplate with a round copper coil set in the sternum around a small cyan cell, leather-like straps, square iron shoulder caps, a flat battery box on the back. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### I Spark: leggings, orthographic
-
-`models/spark_leggings_base.png` · 2048x2048
-
-Attach: `mockups/spark_leggings.png`
+Attach: `mockups/arc_pieces.png`
 
 ```text
-Orthographic modeling reference sheet of one armor piece: an iron belt with a copper buckle coil, strapped iron thigh plates and knee caps, copper wire running down the outer seam. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
+Orthographic modeling reference sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no grid, no borders, no text, no labels. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Four columns, the same view in each column: front, back, left side, top. True orthographic projection, no perspective, all renders of a piece at identical scale and aligned, with clear empty space between them so each can be cropped out on its own.
 
-Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### I Spark: boots, orthographic
-
-`models/spark_boots_base.png` · 2048x2048
-
-Attach: `mockups/spark_boots.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: heavy iron work boots with a copper band at the ankle, toe plate and one cyan contact dot on each outer side. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier I Spark, the homemade first generation: riveted brushed-iron plates over a charcoal padded undersuit, exposed copper wire runs and small open copper coils, bolted-on brackets, few glow points (one small cyan cell per piece). Sparse, chunky, workshop-built. Palette: iron gray #9AA0A8, copper #C0673B, charcoal #2B2D33, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### II Arc: helmet, orthographic
-
-`models/arc_helmet_base.png` · 2048x2048
-
-Attach: `mockups/arc_helmet.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: a closed helmet with a narrow horizontal cyan visor slit, gold brow trim and a ribbed copper coil drum on each ear. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
+Helmet: a closed helmet with a narrow horizontal cyan visor slit, gold brow trim and a ribbed copper coil drum on each ear.
+Chestplate: a layered gunmetal cuirass with a diamond-glass reactor window in the chest, gold-edged pauldrons, two ribbed copper coil stacks on the back joined by a cyan conduit.
+Leggings: segmented gunmetal leg armor with gold knee hinges, a coil pack on each hip and a continuous cyan conduit down each outer thigh.
+Boots: armored gunmetal boots with gold toe caps, a ring coil around each ankle and a cyan strip along each sole.
 Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
+Build each piece only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, sized for Minecraft player parts (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4), with pixel-art texture at 4 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No watermark, no Minecraft textures.
 ```
 
-#### II Arc: chestplate, orthographic
+#### III Storm: all four pieces, orthographic
 
-`models/arc_chestplate_base.png` · 2048x2048
+`models/storm_pieces_ortho.png` · 2048x2048, transparent PNG
 
-Attach: `mockups/arc_chestplate.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: a layered gunmetal cuirass with a diamond-glass reactor window in the chest, gold-edged pauldrons, two ribbed copper coil stacks on the back joined by a cyan conduit. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### II Arc: leggings, orthographic
-
-`models/arc_leggings_base.png` · 2048x2048
-
-Attach: `mockups/arc_leggings.png`
+Attach: `mockups/storm_pieces.png`
 
 ```text
-Orthographic modeling reference sheet of one armor piece: segmented gunmetal leg armor with gold knee hinges, a coil pack on each hip and a continuous cyan conduit down each outer thigh. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
+Orthographic modeling reference sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no grid, no borders, no text, no labels. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Four columns, the same view in each column: front, back, left side, top. True orthographic projection, no perspective, all renders of a piece at identical scale and aligned, with clear empty space between them so each can be cropped out on its own.
 
-Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### II Arc: boots, orthographic
-
-`models/arc_boots_base.png` · 2048x2048
-
-Attach: `mockups/arc_boots.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: armored gunmetal boots with gold toe caps, a ring coil around each ankle and a cyan strip along each sole. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier II Arc, the engineered generation: dark gunmetal plates with gold trim and pale diamond-blue inserts, enclosed copper coil stacks, clean conduit channels filled with cyan glow. Palette: gunmetal #3B3F48, gold #E8B23A, diamond #8FE9E2, copper #C0673B, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### III Storm: helmet, orthographic
-
-`models/storm_helmet_base.png` · 2048x2048
-
-Attach: `mockups/storm_helmet.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: a full heavy helmet with a V-shaped cyan visor, two short lightning-rod fins swept back from the temples and frosted cryo coils along the jaw. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
+Helmet: a full heavy helmet with a V-shaped cyan visor, two short lightning-rod fins swept back from the temples and frosted cryo coils along the jaw.
+Chestplate: a thick blackened cuirass with an armored reactor behind a slatted cyan window, stepped pauldrons topped with rod fins, two frosted cryo coil cylinders on the back with a capacitor spine between them.
+Leggings: heavy overlapping leg plates with cryo coil cylinders on the outer thighs, bronze knee bolts and branching cyan conduits.
+Boots: massive grounded boots with a frosted coil ring at each ankle, copper grounding spikes on the heels and cyan vents on the sides.
 Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
+Build each piece only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, sized for Minecraft player parts (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4), with pixel-art texture at 4 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No watermark, no Minecraft textures.
 ```
 
-#### III Storm: chestplate, orthographic
+#### IV Singularity: all four pieces, orthographic
 
-`models/storm_chestplate_base.png` · 2048x2048
+`models/singularity_pieces_ortho.png` · 2048x2048, transparent PNG
 
-Attach: `mockups/storm_chestplate.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: a thick blackened cuirass with an armored reactor behind a slatted cyan window, stepped pauldrons topped with rod fins, two frosted cryo coil cylinders on the back with a capacitor spine between them. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### III Storm: leggings, orthographic
-
-`models/storm_leggings_base.png` · 2048x2048
-
-Attach: `mockups/storm_leggings.png`
+Attach: `mockups/singularity_pieces.png`
 
 ```text
-Orthographic modeling reference sheet of one armor piece: heavy overlapping leg plates with cryo coil cylinders on the outer thighs, bronze knee bolts and branching cyan conduits. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
+Orthographic modeling reference sheet of the four separate pieces of one armor set on a fully transparent background (PNG with alpha). No character, no floor, no shadows, no backdrop, no grid, no borders, no text, no labels. Four rows, one piece per row from top to bottom: helmet, chestplate, leggings, boots. Four columns, the same view in each column: front, back, left side, top. True orthographic projection, no perspective, all renders of a piece at identical scale and aligned, with clear empty space between them so each can be cropped out on its own.
 
-Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### III Storm: boots, orthographic
-
-`models/storm_boots_base.png` · 2048x2048
-
-Attach: `mockups/storm_boots.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: massive grounded boots with a frosted coil ring at each ankle, copper grounding spikes on the heels and cyan vents on the sides. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier III Storm, the military generation: heavy blackened netherite-dark plates, frosted pale-blue cryo coils with ice buildup at the clamps, angular lightning-rod fins, bronze fasteners, dense cyan conduits. Palette: blackened steel #25232B, dark plum gray #443A45, cryo blue #BFE8FF, bronze #9C7446, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### IV Singularity: helmet, orthographic
-
-`models/singularity_helmet_base.png` · 2048x2048
-
-Attach: `mockups/singularity_helmet.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: a sleek faceted helmet with a wraparound cyan visor, a purple singularity lens set in the forehead and a broken halo of three star-white shards behind the crown. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
+Helmet: a sleek faceted helmet with a wraparound cyan visor, a purple singularity lens set in the forehead and a broken halo of three star-white shards behind the crown.
+Chestplate: a faceted void-black cuirass with a large purple singularity lens in the chest held by a gold bezel and ringed by cyan arc, shard pauldrons, two folded arc-thruster nozzles on the back.
+Leggings: close-fitting faceted leg armor with a small singularity lens on each knee, star-white edge lines and cyan arc channels spiraling down to the calf.
+Boots: faceted void-black boots with gold ankle bezels, a purple lens on each instep and a round arc-thruster nozzle built into each heel and sole.
 Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### IV Singularity: chestplate, orthographic
-
-`models/singularity_chestplate_base.png` · 2048x2048
-
-Attach: `mockups/singularity_chestplate.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: a faceted void-black cuirass with a large purple singularity lens in the chest held by a gold bezel and ringed by cyan arc, shard pauldrons, two folded arc-thruster nozzles on the back. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### IV Singularity: leggings, orthographic
-
-`models/singularity_leggings_base.png` · 2048x2048
-
-Attach: `mockups/singularity_leggings.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: close-fitting faceted leg armor with a small singularity lens on each knee, star-white edge lines and cyan arc channels spiraling down to the calf. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
-```
-
-#### IV Singularity: boots, orthographic
-
-`models/singularity_boots_base.png` · 2048x2048
-
-Attach: `mockups/singularity_boots.png`
-
-```text
-Orthographic modeling reference sheet of one armor piece: faceted void-black boots with gold ankle bezels, a purple lens on each instep and a round arc-thruster nozzle built into each heel and sole. Six views in a 3x2 grid, all at identical scale and aligned to each other: front, back, left side, right side, top, bottom. True orthographic projection, no perspective, no shadows cast on the background. A gray Minecraft player-part silhouette (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4, whichever this piece covers) is shown faintly inside the armor for scale. Faint pixel grid on a flat light gray background.
-
-Tier IV Singularity, the endgame generation above netherite: near-black violet-tinted plates with pearl-white star-metal edges, faceted purple singularity lenses in gold bezels, floating-looking shard segments on short mounts, the densest cyan arc glow of all tiers. Palette: void black #15111F, violet #5B3A8C, star white #F1EEDC, gold #E8B23A, cyan #4FE3F0.
-Build it only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, with pixel-art texture at 2 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No text, no labels, no watermark, no Minecraft textures.
+Build each piece only from axis-aligned cuboids, roughly 8 to 25 boxes, each box clearly separable, sized for Minecraft player parts (head 8x8x8, torso 8x12x4, arm 4x12x4, leg 4x12x4), with pixel-art texture at 4 texels per Minecraft pixel. Every part that would glow (visor, conduits, cells, arc channels, lens rings) is painted flat unlit mid-gray #808080: no cyan, no glow, no bloom anywhere in the image. Include the empty square chip sockets. No watermark, no Minecraft textures.
 ```
 
 ## 4. Effects
