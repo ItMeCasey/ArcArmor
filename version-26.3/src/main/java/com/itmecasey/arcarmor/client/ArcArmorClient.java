@@ -1,7 +1,7 @@
 package com.itmecasey.arcarmor.client;
 
 import com.itmecasey.arcarmor.Menus;
-import com.itmecasey.arcarmor.ModContent;
+import net.minecraft.resources.Identifier;
 import com.itmecasey.arcarmor.net.OpenSettingsPayload;
 import com.itmecasey.barelycore.api.client.BarelyCoreClient;
 import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
@@ -17,7 +17,7 @@ public final class ArcArmorClient {
     public static void init() {
         BarelyCoreClient.screen(Menus.SETTINGS, ArmorSettingsScreen::new);
         // core-bypass: the vanilla object Barely Core's keyMapping() takes
-        KeyMapping key = new KeyMapping("key.arcarmor.settings", InputConstants.KEY_J, KeyMapping.Category.register(ModContent.id("main")));
+        KeyMapping key = new KeyMapping("key.arcarmor.settings", InputConstants.KEY_J, KeyMapping.Category.register(Identifier.fromNamespaceAndPath("arcarmor", "main")));
         BarelyCoreClient.keyMapping(key, minecraft -> BarelyCorePayloads.sendToServer(OpenSettingsPayload.INSTANCE));
     }
 }

@@ -26,6 +26,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.resources.ResourceKey;
 
 /**
  * One piece of powered armor. It has no durability: its FE and chips live in Arc Driller's components, so the Assembly Table
@@ -42,11 +44,13 @@ public class ArcArmorItem extends Item implements ArcTool {
     }
 
     public static Properties properties(Properties properties, ArmorTier tier, ArmorPiece piece) {
-        // no asset id: the vanilla armor layer draws nothing, and the mod's own layer draws the 3D model
+        // the asset has no layers, so vanilla draws nothing itself; having one is what puts the stack into the render state
+        // for the mod's own layer, and keeps a helmet from being drawn as an item on the head
         return properties.stacksTo(1)
                 .attributes(attributes(tier, piece, true))
                 .component(DataComponents.EQUIPPABLE, Equippable.builder(slot(piece))
-                        .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setDamageOnHurt(false).build());
+                        .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setDamageOnHurt(false)
+                        .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, ModContent.id("powered"))).build());
     }
 
     public static EquipmentSlot slot(ArmorPiece piece) {

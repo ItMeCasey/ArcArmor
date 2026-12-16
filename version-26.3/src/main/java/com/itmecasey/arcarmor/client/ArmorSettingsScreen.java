@@ -15,7 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
 /** Settings of the worn set: what is switched on, how far and how fast, and the arc color. */
 public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> {
     private static final int WIDTH = 176;
-    private static final int HEIGHT = 190;
+    private static final int HEIGHT = 220;
     private static final int LABEL = 8;
     private static final int ROW = 16;
     private static final List<String> SWITCHES = List.of("shield", "night_vision", "pushback", "flight", "magnet", "step_assist", "hud");
@@ -40,7 +40,7 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
     protected void initWidgets() {
         int y = panelTop() + 20;
         for (String setting : SWITCHES) {
-            addRenderableWidget(new SlideSwitch(panelLeft() + WIDTH - 8 - SlideSwitch.WIDTH, y,
+            addRenderableWidget(new SlideSwitch(panelLeft() + LABEL, y,
                     () -> value(setting, 1) != 0, () -> send(setting, value(setting, 1) != 0 ? 0 : 1), name(setting)));
             y += ROW;
         }
@@ -50,18 +50,15 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
         addRenderableWidget(new ValueSlider(panelLeft() + 98, y, 70, 25, 100,
                 () -> value("flight_speed", 100), v -> send("flight_speed", v), name("flight_speed")));
         y += ROW;
-        addRenderableWidget(new ColorPicker(panelLeft() + WIDTH - 26, y,
+        addRenderableWidget(new ColorPicker(panelLeft() + LABEL, y + 14,
                 () -> 0xFF000000 | value("color", Worn.DEFAULT_COLOR), v -> send("color", v & 0xFFFFFF), name("color")));
     }
 
     @Override
     protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         super.drawBackground(canvas, mouseX, mouseY, partialTick);
-        int y = panelTop() + 23;
-        for (String setting : SWITCHES) {
-            canvas.text(name(setting), panelLeft() + LABEL, y, canvas.color(Color.TEXT));
-            y += ROW;
-        }
+        // the switches draw their own names
+        int y = panelTop() + 23 + SWITCHES.size() * ROW;
         for (String setting : List.of("pushback_radius", "flight_speed", "color")) {
             canvas.text(name(setting), panelLeft() + LABEL, y, canvas.color(Color.TEXT));
             y += ROW;
