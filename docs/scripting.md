@@ -5,8 +5,8 @@ helper file written once to `kubejs/startup_scripts/arcarmor.js`). KubeJS has no
 
 ## Recipes
 
-Parts, the Spark pieces and the chips are Assembly Table recipes (`arcdriller:assembly`). The upgrades to Arc, Storm and
-Singularity are `minecraft:smithing_transform`. All are datapack JSON, so datapacks and script recipe events change them.
+Parts, chips and all 16 armor pieces are Assembly Table recipes (`arcdriller:assembly`). Each tier above Spark takes the piece
+below it as an ingredient. All are datapack JSON, so datapacks and script recipe events change them.
 
 ## Events
 

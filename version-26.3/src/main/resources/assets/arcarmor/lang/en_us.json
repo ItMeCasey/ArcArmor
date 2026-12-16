@@ -59,5 +59,8 @@
   "gui.arcarmor.volume": "Volume",
   "gui.arcarmor.pushback_radius": "Pushback Radius",
   "gui.arcarmor.flight_speed": "Flight Speed",
-  "gui.arcarmor.color": "Arc Color"
+  "gui.arcarmor.color": "Arc Color",
+  "gui.arcarmor.move_hud": "Move HUD",
+  "gui.arcarmor.reset": "Reset",
+  "gui.arcarmor.done": "Done"
 }

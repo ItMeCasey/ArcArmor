@@ -13,7 +13,7 @@ Spend: none
 
 ## Armor core
 - [x] Arc Driller support for worn chip slots (its existing ArcTool API was enough) (w:1)
-- [x] 16 armor pieces in four tiers, tier upgrades keep chips and charge (w:4)
+- [x] 16 armor pieces in four tiers, each assembled from the tier below, chips drop out (w:4)
 - [x] Parts and Assembly Table recipes (w:3)
 - [x] Charging: station, carried Battery Packs, full-set pooled energy (w:3)
 - [x] Energy shield: absorption, FE cost, reserve, damage types (w:5)

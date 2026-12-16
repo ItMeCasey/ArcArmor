@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "arcarmor:singularity_plating",
-  "base": "arcarmor:storm_boots",
-  "addition": "arcdriller:control_board",
-  "result": {
-    "id": "arcarmor:singularity_boots"
-  }
-}

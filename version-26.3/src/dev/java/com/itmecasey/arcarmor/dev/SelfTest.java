@@ -94,6 +94,10 @@ public final class SelfTest {
         }
     }
 
+    private static void give(ServerPlayer player, int slot, String id, int count) {
+        player.getInventory().setItem(slot, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)), count));
+    }
+
     private static int energy(ServerPlayer player, ArmorPiece piece) {
         return ArcDrillItem.energy(Worn.stack(player, piece));
     }
@@ -125,19 +129,46 @@ public final class SelfTest {
         }
         check("every_slot_has_a_chip_item", chips);
 
-        int assembly = 0, smithing = 0;
+        int assembly = 0;
         for (var holder : server.getRecipeManager().getRecipes()) {
             Identifier id = holder.id().identifier();
             if (id.getNamespace().equals("arcarmor")) {
                 if (id.getPath().startsWith("assembly/")) {
                     assembly++;
-                } else if (id.getPath().startsWith("smithing/")) {
-                    smithing++;
                 }
             }
         }
-        check("assembly_recipes_load", assembly == 9 + 4 + ArmorNames.OWN_CHIPS.size());
-        check("smithing_recipes_load", smithing == 12);
+        check("assembly_recipes_load", assembly == 9 + 16 + ArmorNames.OWN_CHIPS.size());
+
+        // building the next tier uses up the piece below it, and the chips that were on it drop out
+        player.getInventory().clearContent();
+        player.getInventory().setItem(0, piece("spark_helmet", 100_000, Map.of("protection", 2, "respiration", 1)));
+        give(player, 1, "arcarmor:arc_plating", 2);
+        give(player, 2, "arcdriller:capacitor_bank_cell", 2);
+        give(player, 3, "arcdriller:control_board", 1);
+        give(player, 4, "arcarmor:servo_joint", 2);
+        check("arc_helmet_is_assembled", AssemblyTableMenu.build(player, ModContent.id("assembly/arc_helmet")));
+        ItemStack made = ItemStack.EMPTY;
+        boolean sparkLeft = false;
+        for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+            if (stack.is(ModContent.item("arc_helmet"))) {
+                made = stack;
+            }
+            sparkLeft |= stack.is(ModContent.item("spark_helmet"));
+        }
+        check("spark_helmet_is_used_up", !made.isEmpty() && !sparkLeft);
+        check("new_tier_starts_without_chips", !made.isEmpty() && ((ArcTool) made.getItem()).fittedAugments(made).isEmpty());
+        int protection = 0, respiration = 0;
+        for (var drop : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, player.getBoundingBox().inflate(6))) {
+            if (drop.getItem().is(Augments.chip("protection"))) {
+                protection += drop.getItem().getCount();
+            } else if (drop.getItem().is(Augments.chip("respiration"))) {
+                respiration += drop.getItem().getCount();
+            }
+            drop.discard();
+        }
+        check("its_chips_drop_out", protection == 2 && respiration == 1);
+        player.getInventory().clearContent();
 
         // the Assembly Table takes armor in its bay and writes chips to it
         AssemblyTableMenu menu = new AssemblyTableMenu(1, player.getInventory(),

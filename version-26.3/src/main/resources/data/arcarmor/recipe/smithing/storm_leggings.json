@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "arcarmor:storm_plating",
-  "base": "arcarmor:arc_leggings",
-  "addition": "arcdriller:control_board",
-  "result": {
-    "id": "arcarmor:storm_leggings"
-  }
-}

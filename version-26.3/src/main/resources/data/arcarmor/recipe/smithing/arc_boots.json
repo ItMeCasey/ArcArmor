@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smithing_transform",
-  "template": "arcarmor:arc_plating",
-  "base": "arcarmor:spark_boots",
-  "addition": "arcdriller:control_board",
-  "result": {
-    "id": "arcarmor:arc_boots"
-  }
-}

@@ -11,7 +11,8 @@ Powered armor for Minecraft, as an addon to Arc Driller. Decided with Casey, 202
 
 ## Tiers
 
-Upgrading a piece keeps its chips and charge. All numbers are config.
+Each tier is its own item, built on the Assembly Table from the piece of the tier below plus materials, at a rising cost.
+Chips fitted to the piece that is used up drop out of the table. All numbers are config.
 
 | Tier | Base armor | Full-set absorption | FE per heart | FE per piece | Max chip level | Built from |
 |---|---|---|---|---|---|---|

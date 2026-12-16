@@ -182,7 +182,7 @@ def items():
         lang[f"item.arcarmor.{item}"] = label
     for key, text in {"shield": "Shield", "night_vision": "Night Vision", "pushback": "Pushback", "flight": "Flight", "magnet": "Magnet",
                       "step_assist": "Step Assist", "hud": "HUD", "volume": "Volume", "pushback_radius": "Pushback Radius",
-                      "flight_speed": "Flight Speed", "color": "Arc Color"}.items():
+                      "flight_speed": "Flight Speed", "color": "Arc Color", "move_hud": "Move HUD", "reset": "Reset", "done": "Done"}.items():
         lang[f"gui.arcarmor.{key}"] = text
     write_json(ASSETS / "lang/en_us.json", lang)
 
@@ -210,12 +210,19 @@ def recipes():
     assembly("spark_chestplate", "assembly", "spark_chestplate", [(a + "spark_plating", 2), (liner, 1), (a + "shield_emitter", 1), (a + "servo_joint", 1), (cell, 1)])
     assembly("spark_leggings", "assembly", "spark_leggings", [(a + "spark_plating", 2), (liner, 1), (a + "servo_joint", 2), (cell, 1)])
     assembly("spark_boots", "assembly", "spark_boots", [(a + "spark_plating", 1), (liner, 1), (a + "servo_joint", 2), (cell, 1)])
+    # each tier is built from the piece below it, and costs more than the last
+    plating = {"arc": [2, 4, 3, 2], "storm": [3, 6, 5, 3], "singularity": [4, 8, 6, 4]}
+    extras = {
+        "arc": [(cell, 2), (d + "control_board", 1), (a + "servo_joint", 2)],
+        "storm": [(cell, 4), (d + "control_board", 2), (d + "cryo_coil", 2)],
+        "singularity": [(cell, 6), (d + "control_board", 4), (d + "singularity_lens", 2)],
+    }
     for lower, tier in zip(am.TIERS, am.TIERS[1:]):
-        for piece in am.PIECES:
-            addition = a + "thruster_nozzle" if (tier, piece) == ("singularity", "chestplate") else d + "control_board"
-            write_json(DATA / f"recipe/smithing/{tier}_{piece}.json", {
-                "type": "minecraft:smithing_transform", "template": f"{a}{tier}_plating", "base": f"{a}{lower}_{piece}",
-                "addition": addition, "result": {"id": f"{a}{tier}_{piece}"}})
+        for index, piece in enumerate(am.PIECES):
+            needs = [(f"{a}{lower}_{piece}", 1), (f"{a}{tier}_plating", plating[tier][index])] + extras[tier]
+            if (tier, piece) == ("singularity", "chestplate"):
+                needs.append((a + "thruster_nozzle", 2))
+            assembly(f"{tier}_{piece}", "assembly", f"{tier}_{piece}", needs)
     for chip, (_, own, core) in CHIPS.items():
         assembly(f"{chip}_upgrade", "upgrade", f"{chip}_upgrade", [(d + "control_board", 1), (m + "redstone", 4), (d + core, 1), (own, 1)])
 

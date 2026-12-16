@@ -189,6 +189,20 @@ public final class ArmorTour {
         });
         shot(60, "09_settings");
         then(5, () -> onServer(server -> server.getPlayerList().getPlayers().get(0).closeContainer()));
+        // the HUD dragged to the top right and the top middle, through the screen's own mouse handlers
+        then(20, () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            com.itmecasey.arcarmor.client.HudPosition.reset();
+            com.itmecasey.arcarmor.client.HudMoveScreen screen = new com.itmecasey.arcarmor.client.HudMoveScreen();
+            minecraft.gui.setScreen(screen);
+            int w = screen.width, h = screen.height;
+            drag(screen, 10, h / 2 - 20, w - 30, 30);
+            drag(screen, w / 2 - 60, h - 57, w / 2 - 20, 14);
+        });
+        shot(40, "11_hud_move");
+        then(5, () -> Minecraft.getInstance().gui.setScreen(null));
+        shot(30, "12_hud_moved");
+        then(5, com.itmecasey.arcarmor.client.HudPosition::reset);
         then(20, () -> onServer(server -> {
             ServerPlayer player = server.getPlayerList().getPlayers().get(0);
             BlockPos pos = player.blockPosition().east(2);
@@ -217,6 +231,13 @@ public final class ArmorTour {
             LOGGER.info("ARCARMOR-SHOTS done");
             Minecraft.getInstance().stop();
         });
+    }
+
+    private static void drag(net.minecraft.client.gui.screens.Screen screen, double fromX, double fromY, double toX, double toY) {
+        var info = new net.minecraft.client.input.MouseButtonInfo(0, 0);
+        screen.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(fromX, fromY, info), false);
+        screen.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(toX, toY, info), toX - fromX, toY - fromY);
+        screen.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(toX, toY, info));
     }
 
     private static void hud(boolean visible) {
