@@ -51,5 +51,5 @@ Spend: none
 - [~] Client check with screenshots (w:3)
 - [x] Branding and listing text (w:2)
 - [x] Wiki built, including Compatibility and Scripting pages (w:3)
-- [ ] Wiki live (w:1)
+- [x] Wiki live (w:1)
 - [ ] First CurseForge beta (w:2)
