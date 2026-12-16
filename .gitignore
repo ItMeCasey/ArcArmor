@@ -1,0 +1,21 @@
+.gradle/
+build/
+out/
+run/
+run-data/
+runs/
+logs/
+crash-reports/
+release/
+devlibs/
+dist/
+*.class
+*.log
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.pyc
+
+# Arc Driller's jar for the dev build until it is on the private Maven
+*/libs/
