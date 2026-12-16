@@ -49,6 +49,7 @@ public final class ArcArmor {
                 () -> ModContent.item("singularity_chestplate"), output -> ModContent.items().values().forEach(output::accept));
 
         com.itmecasey.arcarmor.net.OpenSettingsPayload.register();
+        com.itmecasey.arcarmor.net.EffectPayload.register();
         BarelyCoreEvents.serverTick(ArmorSystem::tick);
         BarelyCoreEvents.serverStarted(server -> ArmorApi.read(new ScriptReads(server)));
         BarelyCoreEvents.serverStopping(server -> ArmorApi.read(null));

@@ -34,7 +34,7 @@ Spend: none
 - [x] Item and chip icons (w:3)
 - [x] 3D armor models with visible chips (w:5)
 - [x] Tintable glow and arc color picker (w:4)
-- [~] Shield, thruster and pushback effects: vanilla particles and sounds so far, sprite sheets not wired in (w:4)
+- [x] Shield, thruster and pushback effects from the sprite sheets (w:4)
 - [x] Settings screen and HUD (w:4)
 - [ ] Sound effects (w:2)
 

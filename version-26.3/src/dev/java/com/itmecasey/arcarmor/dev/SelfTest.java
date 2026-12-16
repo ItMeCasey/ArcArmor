@@ -265,6 +265,36 @@ public final class SelfTest {
         check("last_stand_saves", ArmorSystem.lastStand(player, level.damageSources().generic()) && player.getHealth() == 8.0F);
         check("last_stand_has_a_cooldown", !ArmorSystem.lastStand(player, level.damageSources().generic()));
 
+        // the effects clients are told to draw
+        java.util.List<Integer> effects = new java.util.ArrayList<>();
+        com.itmecasey.arcarmor.net.EffectPayload.observer = payload -> effects.add(payload.kind());
+        wear(player, "singularity", 5_000_000, Map.of());
+        ArmorSystem.damage(player, level.damageSources().generic(), 4.0F);
+        check("a_hit_flashes_the_shield", effects.equals(java.util.List.of(0)));
+        effects.clear();
+        wear(player, "spark", 27_000, Map.of());
+        ArmorSystem.damage(player, level.damageSources().generic(), 100.0F);
+        check("running_dry_breaks_the_shield", effects.equals(java.util.List.of(1)));
+        effects.clear();
+        ArmorSystem.damage(player, level.damageSources().generic(), 4.0F);
+        check("an_empty_shield_shows_nothing", effects.isEmpty());
+        Zombie near = EntityTypes.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+        near.setPos(player.getX() + 2, player.getY(), player.getZ());
+        near.setNoAi(true);
+        level.addFreshEntity(near);
+        wear(player, "storm", 2_000_000, Map.of("pushback", 3));
+        ArmorSystem.pushback(player);
+        check("pushback_draws_its_ring", effects.equals(java.util.List.of(2)));
+        near.discard();
+        effects.clear();
+        wear(player, "singularity", 5_000_000, Map.of("flight", 3));
+        player.getAbilities().flying = true;
+        player.tickCount = 5;
+        ArmorSystem.flight(player);
+        check("flying_lights_the_thrusters", effects.equals(java.util.List.of(3)));
+        player.getAbilities().flying = false;
+        com.itmecasey.arcarmor.net.EffectPayload.observer = payload -> { };
+
         // the script reads see what is worn
         wear(player, "arc", 750_000, Map.of("thorns", 2));
         check("script_reads_worn_armor", com.itmecasey.arcarmor.ScriptReads.of(player).size() == 4);

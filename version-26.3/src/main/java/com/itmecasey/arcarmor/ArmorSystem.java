@@ -1,6 +1,7 @@
 package com.itmecasey.arcarmor;
 
 import com.itmecasey.arcarmor.item.ArcArmorItem;
+import com.itmecasey.arcarmor.net.EffectPayload;
 import com.itmecasey.arcarmor.script.ScriptEvents;
 import com.itmecasey.arcdriller.item.ArcDrillItem;
 import com.itmecasey.arcdriller.item.BatteryPackItem;
@@ -277,12 +278,7 @@ public final class ArmorSystem {
 
     private static void burst(ServerPlayer player, double radius) {
         ServerLevel level = player.level();
-        int points = (int) (radius * 14);
-        for (int i = 0; i < points; i++) {
-            double angle = Math.PI * 2 * i / points;
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + Math.cos(angle) * radius, player.getY() + 0.6,
-                    player.getZ() + Math.sin(angle) * radius, 2, 0.05, 0.25, 0.05, 0.15);
-        }
+        EffectPayload.send(player, EffectPayload.PUSHBACK, Vec3.ZERO, (float) radius);
         level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35F, 1.7F);
     }
 
@@ -309,9 +305,8 @@ public final class ArmorSystem {
                 Worn.spend(player, ArmorPiece.CHESTPLATE, ArmorRules.flightCost(level,
                         ((ArcArmorItem) chest.getItem()).level(chest, "efficiency")));
             }
-            if (abilities.flying && player.tickCount % 2 == 0) {
-                player.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() - 0.1, player.getZ(),
-                        3, 0.18, 0.05, 0.18, 0.02);
+            if (abilities.flying && player.tickCount % 5 == 0) {
+                EffectPayload.send(player, EffectPayload.THRUST, Vec3.ZERO, 0);
             }
         } else if (state.flightGranted) {
             state.flightGranted = false;
@@ -358,6 +353,7 @@ public final class ArmorSystem {
             return amount;
         }
         double absorbed = 0;
+        boolean shieldWasUp = shieldLeft(player) > 0;
         for (ArmorPiece piece : ArmorPiece.values()) {
             ItemStack stack = Worn.stack(player, piece);
             if (!Worn.powered(stack)) {
@@ -387,13 +383,28 @@ public final class ArmorSystem {
         if (absorbed > 0) {
             ServerLevel level = player.level();
             Vec3 from = source.getSourcePosition();
-            Vec3 side = from == null ? Vec3.ZERO : from.subtract(player.position()).normalize().scale(0.7);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + side.x, player.getY() + 1.1, player.getZ() + side.z,
-                    14, 0.25, 0.45, 0.25, 0.1);
+            Vec3 toward = from == null ? Vec3.ZERO : from.subtract(player.position());
+            boolean broke = shieldWasUp && shieldLeft(player) <= 0;
+            EffectPayload.send(player, broke ? EffectPayload.SHIELD_BREAK : EffectPayload.SHIELD_HIT, toward, 0);
+            if (broke) {
+                level.playSound(null, player.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.9F, 1.2F);
+            }
             announce("absorbed", player, source.getMsgId(), absorbed);
             level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.4F);
         }
         return (float) (amount - absorbed);
+    }
+
+    /** FE the worn set can still spend on the shield. */
+    private static long shieldLeft(ServerPlayer player) {
+        long left = 0;
+        for (ArmorPiece piece : ArmorPiece.values()) {
+            ItemStack stack = Worn.stack(player, piece);
+            if (!stack.isEmpty()) {
+                left += ArmorRules.spendable(ArcDrillItem.energy(stack), ArcDrillItem.capacity(stack));
+            }
+        }
+        return left;
     }
 
     public static boolean lightningProof(LivingEntity entity) {

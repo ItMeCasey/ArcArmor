@@ -227,9 +227,54 @@ public final class ArmorTour {
         });
         shot(50, "10_assembly_table");
         then(5, () -> onServer(server -> server.getPlayerList().getPlayers().get(0).closeContainer()));
+        // the effects, caught mid-animation from in front of and behind the player
+        then(10, () -> {
+            server("clear @p", "kill @e[type=!player]", "setblock 2 " + ground + " 0 air", "time set 13500", "tp @p 0.5 " + ground + " 0.5 0 12");
+            String[] slots = {"armor.head", "armor.chest", "armor.legs", "armor.feet"};
+            for (ArmorPiece piece : ArmorPiece.values()) {
+                server("item replace entity @p " + slots[piece.ordinal()] + " with " + piece(ArmorTier.SINGULARITY, piece, false));
+            }
+            hud(false);
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        });
+        then(2, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+        then(60, () -> effect(0, 0));
+        shot(4, "13_shield_hit");
+        then(40, () -> effect(1, 0));
+        shot(5, "14_shield_break");
+        then(40, () -> {
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            server("tp @p 0.5 " + ground + " 0.5 0 55");
+        });
+        then(30, () -> effect(2, 4));
+        shot(6, "15_pushback_ring");
+        then(40, () -> server("tp @p 0.5 " + (ground + 4) + " 0.5 0 8"));
+        then(2, () -> onServer(server -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+            player.getAbilities().mayfly = true;
+            player.getAbilities().flying = true;
+            player.setNoGravity(true);
+            player.onUpdateAbilities();
+            Minecraft.getInstance().execute(() -> Minecraft.getInstance().player.getAbilities().flying = true);
+        }));
+        for (int i = 0; i < 12; i++) {
+            then(4, () -> {
+                Minecraft.getInstance().player.getAbilities().flying = true;
+                effect(3, 0);
+            });
+        }
+        shot(2, "16_thrusters");
         then(40, () -> {
             LOGGER.info("ARCARMOR-SHOTS done");
             Minecraft.getInstance().stop();
+        });
+    }
+
+    /** Has the server send one effect for the player, as the armor would. A shield hit comes from in front. */
+    private static void effect(int kind, float size) {
+        onServer(server -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+            com.itmecasey.arcarmor.net.EffectPayload.send(player, kind, new net.minecraft.world.phys.Vec3(0, 0, 1), size);
         });
     }
 
