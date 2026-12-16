@@ -234,6 +234,10 @@ public final class SelfTest {
         check("last_stand_saves", ArmorSystem.lastStand(player, level.damageSources().generic()) && player.getHealth() == 8.0F);
         check("last_stand_has_a_cooldown", !ArmorSystem.lastStand(player, level.damageSources().generic()));
 
+        // the script reads see what is worn
+        wear(player, "arc", 750_000, Map.of("thorns", 2));
+        check("script_reads_worn_armor", com.itmecasey.arcarmor.ScriptReads.of(player).size() == 4);
+
         // charging from a battery pack
         player.getInventory().clearContent();
         wear(player, "arc", 0, Map.of());

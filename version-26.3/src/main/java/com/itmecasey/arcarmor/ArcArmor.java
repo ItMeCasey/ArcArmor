@@ -1,6 +1,10 @@
 package com.itmecasey.arcarmor;
 
 import com.itmecasey.arcdriller.Augments;
+import com.itmecasey.arcarmor.script.ArmorApi;
+import com.itmecasey.arcarmor.script.KubeJsBridge;
+import com.itmecasey.arcarmor.script.ModJsBridge;
+import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
@@ -25,7 +29,7 @@ public final class ArcArmor {
     private ArcArmor() {
     }
 
-    public static void init() {
+    public static void init(java.nio.file.Path gameDir) {
         List<Entry<Item>> items = new ArrayList<>();
         for (String name : ArmorNames.items()) {
             items.add(new Entry<>(MODID, name, id -> ModContent.item(name)));
@@ -46,5 +50,15 @@ public final class ArcArmor {
 
         com.itmecasey.arcarmor.net.OpenSettingsPayload.register();
         BarelyCoreEvents.serverTick(ArmorSystem::tick);
+        BarelyCoreEvents.serverStarted(server -> ArmorApi.read(new ScriptReads(server)));
+        BarelyCoreEvents.serverStopping(server -> ArmorApi.read(null));
+
+        // optional scripting: the ArcArmor global for ModJS, and a helper script for KubeJS
+        if (BarelyCoreMods.isLoaded("modjs")) {
+            ModJsBridge.install();
+        }
+        if (BarelyCoreMods.isLoaded("kubejs")) {
+            KubeJsBridge.install(gameDir);
+        }
     }
 }

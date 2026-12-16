@@ -1,6 +1,7 @@
 package com.itmecasey.arcarmor;
 
 import com.itmecasey.arcarmor.item.ArcArmorItem;
+import com.itmecasey.arcarmor.script.ScriptEvents;
 import com.itmecasey.arcdriller.item.ArcDrillItem;
 import com.itmecasey.arcdriller.item.BatteryPackItem;
 import java.util.HashMap;
@@ -215,6 +216,14 @@ public final class ArmorSystem {
         }
     }
 
+    private static void announce(String event, ServerPlayer player, String subject, double amount) {
+        if (ScriptEvents.heard(event)) {
+            BlockPos pos = player.blockPosition();
+            ScriptEvents.fire(new ScriptEvents.Event(event, player.getName().getString(),
+                    player.level().dimension().identifier().toString(), pos.getX(), pos.getY(), pos.getZ(), subject, amount));
+        }
+    }
+
     private static boolean boss(Entity entity) {
         return entity instanceof WitherBoss || entity instanceof EnderDragon || entity instanceof Warden;
     }
@@ -255,6 +264,7 @@ public final class ArmorSystem {
             return 0;
         }
         burst(player, radius);
+        announce("pushback", player, "", pushed);
         return ArmorRules.pushbackCooldownTicks(level);
     }
 
@@ -380,6 +390,7 @@ public final class ArmorSystem {
             Vec3 side = from == null ? Vec3.ZERO : from.subtract(player.position()).normalize().scale(0.7);
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + side.x, player.getY() + 1.1, player.getZ() + side.z,
                     14, 0.25, 0.45, 0.25, 0.1);
+            announce("absorbed", player, source.getMsgId(), absorbed);
             level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.4F);
         }
         return (float) (amount - absorbed);
@@ -413,6 +424,7 @@ public final class ArmorSystem {
             fling(player, mob, 2.0);
         }
         burst(player, 4);
+        announce("last_stand", player, source.getMsgId(), ArmorRules.LAST_STAND_HEALTH);
         player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.2F);
         return true;
     }

@@ -27,7 +27,7 @@ import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 @Mod(ArcArmor.MODID)
 public final class NeoForgeArcArmor {
     public NeoForgeArcArmor(IEventBus modBus) {
-        ArcArmor.init();
+        ArcArmor.init(net.neoforged.fml.loading.FMLPaths.GAMEDIR.get());
         modBus.addListener(NeoForgeArcArmor::capabilities);
         // core-bypass: Core has no damage event
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent event) -> {
