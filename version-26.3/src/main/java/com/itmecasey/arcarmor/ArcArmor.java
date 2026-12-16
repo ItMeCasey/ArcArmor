@@ -31,6 +31,7 @@ public final class ArcArmor {
 
     public static void init(java.nio.file.Path gameDir) {
         ArmorConfig.register();
+        ModSounds.register();
 
         List<Entry<Item>> items = new ArrayList<>();
         for (String name : ArmorNames.items()) {

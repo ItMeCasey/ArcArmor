@@ -184,6 +184,7 @@ def items():
                       "step_assist": "Step Assist", "hud": "HUD", "volume": "Volume", "pushback_radius": "Pushback Radius",
                       "flight_speed": "Flight Speed", "color": "Arc Color", "move_hud": "Move HUD", "reset": "Reset", "done": "Done"}.items():
         lang[f"gui.arcarmor.{key}"] = text
+    lang.update({"subtitles.arcarmor.shield_hit": "Shield hit", "subtitles.arcarmor.shield_break": "Shield break", "subtitles.arcarmor.pushback": "Pushback", "subtitles.arcarmor.flight_start": "Flight start", "subtitles.arcarmor.flight_loop": "Flight loop", "subtitles.arcarmor.flight_stop": "Flight stop", "subtitles.arcarmor.low_power": "Low power", "subtitles.arcarmor.last_stand": "Last Stand", "subtitles.arcarmor.equip_spark": "Equip: Spark", "subtitles.arcarmor.equip_arc": "Equip: Arc", "subtitles.arcarmor.equip_storm": "Equip: Storm", "subtitles.arcarmor.equip_singularity": "Equip: Singularity", "subtitles.arcarmor.thorns_zap": "Thorns zap"})
     write_json(ASSETS / "lang/en_us.json", lang)
 
 

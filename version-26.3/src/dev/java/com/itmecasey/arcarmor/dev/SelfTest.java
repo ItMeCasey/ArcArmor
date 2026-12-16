@@ -375,6 +375,12 @@ public final class SelfTest {
 
         chips(player, level, base);
 
+        boolean sounds = true;
+        for (String name : java.util.List.of("shield_hit", "shield_break", "pushback", "flight_start", "flight_loop", "flight_stop", "low_power", "last_stand", "equip_spark", "equip_arc", "equip_storm", "equip_singularity", "thorns_zap")) {
+            sounds &= BuiltInRegistries.SOUND_EVENT.containsKey(ModContent.id(name));
+        }
+        check("sounds_registered", sounds);
+
         check("config_values_exist", com.itmecasey.barelycore.api.config.BarelyCoreConfigs.entries(ArcArmor.MODID).size() == 17);
         for (var entry : com.itmecasey.barelycore.api.config.BarelyCoreConfigs.entries(ArcArmor.MODID)) {
             LOGGER.info("SELFTEST config {} = {}", entry.name(), entry.value());

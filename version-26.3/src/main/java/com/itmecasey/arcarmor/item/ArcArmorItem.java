@@ -14,7 +14,6 @@ import java.util.function.Consumer;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -49,7 +48,7 @@ public class ArcArmorItem extends Item implements ArcTool {
         return properties.stacksTo(1)
                 .attributes(attributes(tier, piece, true))
                 .component(DataComponents.EQUIPPABLE, Equippable.builder(slot(piece))
-                        .setEquipSound(SoundEvents.ARMOR_EQUIP_IRON).setDamageOnHurt(false)
+                        .setEquipSound(net.minecraft.core.Holder.direct(com.itmecasey.arcarmor.ModSounds.get("equip_" + tier.key()))).setDamageOnHurt(false)
                         .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, ModContent.id("powered"))).build());
     }
 

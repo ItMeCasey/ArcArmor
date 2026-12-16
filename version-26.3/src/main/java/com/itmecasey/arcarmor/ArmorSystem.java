@@ -16,8 +16,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -47,6 +45,7 @@ public final class ArmorSystem {
         long lastStandReady;
         boolean flightGranted;
         boolean slowFall;
+        int flyingTicks;
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -277,9 +276,8 @@ public final class ArmorSystem {
     }
 
     private static void burst(ServerPlayer player, double radius) {
-        ServerLevel level = player.level();
         EffectPayload.send(player, EffectPayload.PUSHBACK, Vec3.ZERO, (float) radius);
-        level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35F, 1.7F);
+        ModSounds.play(player, "pushback", 0.7F);
     }
 
     public static void flight(ServerPlayer player) {
@@ -287,6 +285,25 @@ public final class ArmorSystem {
     }
 
     private static void flight(ServerPlayer player, State state) {
+        var abilities = player.getAbilities();
+        boolean wasFlying = state.flyingTicks > 0;
+        flightTick(player, state);
+        if (abilities.flying && state.flightGranted) {
+            if (state.flyingTicks == 0) {
+                ModSounds.play(player, "flight_start", 0.7F);
+            } else if (state.flyingTicks % 80 == 0) {
+                ModSounds.play(player, "flight_loop", 0.35F);
+            }
+            state.flyingTicks++;
+        } else {
+            state.flyingTicks = 0;
+            if (wasFlying) {
+                ModSounds.play(player, state.slowFall ? "low_power" : "flight_stop", 0.7F);
+            }
+        }
+    }
+
+    private static void flightTick(ServerPlayer player, State state) {
         var abilities = player.getAbilities();
         boolean creative = player.isCreative();
         int level = Worn.level(player, ArmorPiece.CHESTPLATE, "flight");
@@ -346,6 +363,7 @@ public final class ArmorSystem {
         if (thorns > 0 && source.getEntity() instanceof LivingEntity attacker && attacker != player
                 && !source.is(DamageTypes.THORNS) && Worn.spend(player, ArmorPiece.CHESTPLATE, 200)) {
             attacker.hurtServer(player.level(), player.damageSources().thorns(player), 1.0F + thorns);
+            ModSounds.play(attacker, "thorns_zap", 0.6F);
             player.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, attacker.getX(), attacker.getY() + attacker.getBbHeight() / 2,
                     attacker.getZ(), 12, 0.3, 0.4, 0.3, 0.2);
         }
@@ -381,16 +399,17 @@ public final class ArmorSystem {
             }
         }
         if (absorbed > 0) {
-            ServerLevel level = player.level();
             Vec3 from = source.getSourcePosition();
             Vec3 toward = from == null ? Vec3.ZERO : from.subtract(player.position());
             boolean broke = shieldWasUp && shieldLeft(player) <= 0;
             EffectPayload.send(player, broke ? EffectPayload.SHIELD_BREAK : EffectPayload.SHIELD_HIT, toward, 0);
             if (broke) {
-                level.playSound(null, player.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.9F, 1.2F);
+                ModSounds.play(player, "shield_break", 0.9F);
             }
             announce("absorbed", player, source.getMsgId(), absorbed);
-            level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.4F);
+            if (!broke) {
+                ModSounds.play(player, "shield_hit", 0.7F);
+            }
         }
         return (float) (amount - absorbed);
     }
@@ -436,7 +455,7 @@ public final class ArmorSystem {
         }
         burst(player, 4);
         announce("last_stand", player, source.getMsgId(), ArmorRules.LAST_STAND_HEALTH);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.2F);
+        ModSounds.play(player, "last_stand", 1.0F);
         return true;
     }
 }
