@@ -5,15 +5,12 @@ import com.itmecasey.arcarmor.ArmorRules;
 import com.itmecasey.arcarmor.Worn;
 import com.itmecasey.arcdriller.item.ArcDrillItem;
 import com.itmecasey.barelycore.api.client.Canvas;
-import com.itmecasey.barelycore.api.gui.Glyph;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
 /** The shield bar over the hearts and one charge meter per worn piece. */
 public final class ArmorHud {
-    private static final Glyph[] ICONS = {Glyph.HELMET, Glyph.SHIRT, Glyph.LEGGINGS, Glyph.BOOTS};
-
     private ArmorHud() {
     }
 
@@ -38,7 +35,12 @@ public final class ArmorHud {
             most += ArmorRules.spendable(capacity, capacity);
             int y = top + row * 19;
             canvas.fill(3, y, 26, y + 17, 0xA0101016);
-            canvas.glyph(ICONS[piece.ordinal()], 5, y + 1, energy > 0 ? 0xFFFFFFFF : 0xFF6A6D75);
+            canvas.fakeItem(stack, 4, y);
+            if (energy <= 0) {
+                // a dead piece is shaded out
+                canvas.nextLayer();
+                canvas.fill(4, y, 20, y + 16, 0x90101016);
+            }
             int filled = (int) (15L * energy / Math.max(1, capacity));
             canvas.fill(22, y + 1, 25, y + 16, 0xFF25272E);
             canvas.fill(22, y + 16 - filled, 25, y + 16, energy < capacity * ArmorRules.RESERVE ? 0xFFE8A33A : color);
