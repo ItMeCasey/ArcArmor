@@ -16,7 +16,7 @@ class ArmorRulesTest {
             for (ArmorPiece piece : ArmorPiece.values()) {
                 worn.put(piece, tier);
             }
-            assertEquals(tier.setAbsorption / 100.0, ArmorRules.absorption(worn), 1e-9);
+            assertEquals(tier.setAbsorption() / 100.0, ArmorRules.absorption(worn), 1e-9);
         }
     }
 

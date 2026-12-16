@@ -6,11 +6,26 @@ import java.util.Map;
 public final class ArmorRules {
     /** Share of a piece's charge the shield never touches, kept for the flight slow fall. */
     public static final double RESERVE = 0.10;
-    public static final int FLIGHT_FE_PER_SECOND = 200;
-    public static final int PUSHBACK_FE_PER_MOB = 500;
-    public static final int MAGNET_FE_PER_STACK = 50;
-    public static final int LAST_STAND_FE = 2_000_000;
-    public static final int LAST_STAND_COOLDOWN_TICKS = 5 * 60 * 20;
+    public static int flightFePerSecond() {
+        return ArmorNumbers.get("abilities.flightFePerSecond", 200);
+    }
+
+    public static int pushbackFePerMob() {
+        return ArmorNumbers.get("abilities.pushbackFePerMob", 500);
+    }
+
+    public static int magnetFePerStack() {
+        return ArmorNumbers.get("abilities.magnetFePerStack", 50);
+    }
+
+    public static int lastStandFe() {
+        return ArmorNumbers.get("abilities.lastStandFe", 2000000);
+    }
+
+    public static int lastStandCooldownTicks() {
+        return ArmorNumbers.get("abilities.lastStandCooldownSeconds", 300) * 20;
+    }
+
     public static final float LAST_STAND_HEALTH = 8.0F;
     /** FE a worn piece takes from carried battery packs in one tick. */
     public static final int TOP_UP_PER_TICK = 100_000;
@@ -22,7 +37,7 @@ public final class ArmorRules {
     public static double absorption(Map<ArmorPiece, ArmorTier> worn) {
         int total = 0;
         for (Map.Entry<ArmorPiece, ArmorTier> e : worn.entrySet()) {
-            total += e.getKey().share * e.getValue().setAbsorption;
+            total += e.getKey().share * e.getValue().setAbsorption();
         }
         return total / 10_000.0;
     }
@@ -30,7 +45,7 @@ public final class ArmorRules {
     /** FE one piece holds: Capacity chips multiply the tier's size by 1.5, 2, 3, 4 and 5. */
     public static int capacity(ArmorTier tier, int capacityLevel) {
         double[] times = {1, 1.5, 2, 3, 4, 5};
-        return (int) (tier.capacity * times[Math.clamp(capacityLevel, 0, 5)]);
+        return (int) (tier.capacity() * times[Math.clamp(capacityLevel, 0, 5)]);
     }
 
     /** What is left of an energy cost after Efficiency chips, 10% a level. */
@@ -96,7 +111,7 @@ public final class ArmorRules {
 
     /** FE a second of flight at a level: each level above the first saves 10%. */
     public static int flightCost(int level, int efficiencyLevel) {
-        return (int) Math.round(FLIGHT_FE_PER_SECOND * (1.0 - 0.10 * (Math.clamp(level, 1, 5) - 1)) * efficiency(efficiencyLevel));
+        return (int) Math.round(flightFePerSecond() * (1.0 - 0.10 * (Math.clamp(level, 1, 5) - 1)) * efficiency(efficiencyLevel));
     }
 
     /** Splits a pooled charge over pieces in proportion to their capacities, losing nothing. */

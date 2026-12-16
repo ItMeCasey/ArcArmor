@@ -113,7 +113,7 @@ public final class ArmorTour {
         String fitted = chips ? ",arcdriller:augments={" + ArmorNames.slots(tier, piece).stream()
                 .filter(augment -> !augment.equals("flight") && !augment.equals("night_vision"))
                 .map(augment -> augment + ":1").collect(Collectors.joining(",")) + "}" : "";
-        return "arcarmor:" + ArmorNames.item(tier, piece) + "[arcdriller:energy=" + tier.capacity + fitted + "]";
+        return "arcarmor:" + ArmorNames.item(tier, piece) + "[arcdriller:energy=" + tier.capacity() + fitted + "]";
     }
 
     private static void stands(boolean chips) {

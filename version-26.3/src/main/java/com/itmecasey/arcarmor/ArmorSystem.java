@@ -204,7 +204,7 @@ public final class ArmorSystem {
         }
         double radius = ArmorRules.magnetRadius(level);
         ItemStack legs = Worn.stack(player, ArmorPiece.LEGGINGS);
-        int cost = (int) (ArmorRules.MAGNET_FE_PER_STACK
+        int cost = (int) (ArmorRules.magnetFePerStack()
                 * ArmorRules.efficiency(((ArcArmorItem) legs.getItem()).level(legs, "efficiency")));
         List<ItemEntity> items = player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(radius),
                 item -> item.isAlive() && !item.hasPickUpDelay() && item.distanceToSqr(player) > 1.5);
@@ -238,7 +238,7 @@ public final class ArmorSystem {
         double most = ArmorRules.pushbackRadius(level);
         double radius = Math.min(most, Worn.setting(player, "pushback_radius", (int) most));
         ItemStack chest = Worn.stack(player, ArmorPiece.CHESTPLATE);
-        int cost = (int) (ArmorRules.PUSHBACK_FE_PER_MOB
+        int cost = (int) (ArmorRules.pushbackFePerMob()
                 * ArmorRules.efficiency(((ArcArmorItem) chest.getItem()).level(chest, "efficiency")));
         int pushed = 0;
         for (LivingEntity mob : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius),
@@ -360,7 +360,7 @@ public final class ArmorSystem {
                 continue;
             }
             ArcArmorItem armor = (ArcArmorItem) stack.getItem();
-            double price = armor.tier().energyPerHeart * ArmorRules.efficiency(armor.level(stack, "efficiency"))
+            double price = armor.tier().energyPerHeart() * ArmorRules.efficiency(armor.level(stack, "efficiency"))
                     * ArmorRules.protection(armor.level(stack, "protection"));
             if (source.is(DamageTypeTags.IS_FIRE)) {
                 price *= ArmorRules.protection(armor.level(stack, "fire_protection"));
@@ -371,7 +371,7 @@ public final class ArmorSystem {
             if (source.is(DamageTypeTags.IS_PROJECTILE)) {
                 price *= ArmorRules.protection(armor.level(stack, "projectile_protection"));
             }
-            double wanted = amount * piece.share * armor.tier().setAbsorption / 10_000.0;
+            double wanted = amount * piece.share * armor.tier().setAbsorption() / 10_000.0;
             int energy = ArcDrillItem.energy(stack);
             ArmorRules.Absorbed part = ArmorRules.absorb(wanted, Math.max(1, price),
                     ArmorRules.spendable(energy, ArcDrillItem.capacity(stack)));
@@ -424,10 +424,10 @@ public final class ArmorSystem {
         }
         State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
         long now = player.level().getGameTime();
-        if (now < state.lastStandReady || !Worn.spend(player, ArmorPiece.CHESTPLATE, ArmorRules.LAST_STAND_FE)) {
+        if (now < state.lastStandReady || !Worn.spend(player, ArmorPiece.CHESTPLATE, ArmorRules.lastStandFe())) {
             return false;
         }
-        state.lastStandReady = now + ArmorRules.LAST_STAND_COOLDOWN_TICKS;
+        state.lastStandReady = now + ArmorRules.lastStandCooldownTicks();
         player.setHealth(ArmorRules.LAST_STAND_HEALTH);
         player.clearFire();
         for (LivingEntity mob : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(8),

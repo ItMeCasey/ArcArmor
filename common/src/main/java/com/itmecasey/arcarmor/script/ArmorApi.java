@@ -51,9 +51,9 @@ public final class ArmorApi {
     public Map<String, Object> tierStats(String name) {
         ArmorTier tier = tier(name);
         Map<String, Object> out = new LinkedHashMap<>();
-        out.put("absorption", tier.setAbsorption);
-        out.put("energyPerHeart", tier.energyPerHeart);
-        out.put("capacity", tier.capacity);
+        out.put("absorption", tier.setAbsorption());
+        out.put("energyPerHeart", tier.energyPerHeart());
+        out.put("capacity", tier.capacity());
         out.put("maxChipLevel", tier.maxChipLevel);
         return out;
     }

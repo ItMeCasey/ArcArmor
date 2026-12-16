@@ -102,6 +102,80 @@ public final class SelfTest {
         return ArcDrillItem.energy(Worn.stack(player, piece));
     }
 
+    private static void fit(ServerPlayer player, ArmorPiece piece, Map<String, Integer> chips) {
+        String name = "singularity_" + piece.name().toLowerCase(java.util.Locale.ROOT);
+        player.setItemSlot(ArcArmorItem.slot(piece), piece(name, 5_000_000, chips));
+    }
+
+    private static double modifier(ServerPlayer player, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, String chip) {
+        var modifier = player.getAttribute(attribute).getModifier(ModContent.id("chip/" + chip));
+        return modifier == null ? 0 : modifier.amount();
+    }
+
+    private static boolean is(double actual, double wanted) {
+        return Math.abs(actual - wanted) < 1e-6;
+    }
+
+    /** The helmet, leggings and boots chips, each through the real server tick. */
+    private static void chips(ServerPlayer player, ServerLevel level, BlockPos base) {
+        player.getInventory().clearContent();
+        player.removeAllEffects();
+        fit(player, ArmorPiece.HELMET, Map.of("respiration", 3, "aqua_affinity", 1, "night_vision", 1));
+        fit(player, ArmorPiece.LEGGINGS, Map.of("swift_sneak", 3, "speed", 2, "step_assist", 1));
+        fit(player, ArmorPiece.BOOTS, Map.of("feather_falling", 4, "depth_strider", 3, "jump", 2));
+        player.tickCount = 20;
+        ArmorSystem.tick(player);
+        var attr = net.minecraft.world.entity.ai.attributes.Attributes.OXYGEN_BONUS;
+        check("respiration_chip", is(modifier(player, attr, "respiration"), 3));
+        check("aqua_affinity_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.SUBMERGED_MINING_SPEED, "aqua_affinity"), 0.8));
+        check("night_vision_chip", player.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION));
+        check("swift_sneak_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED, "swift_sneak"), 0.14 * 3));
+        check("speed_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, "speed"), 0.20));
+        check("step_assist_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.STEP_HEIGHT, "step_assist"), 0.5));
+        check("feather_falling_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER, "feather_falling"), -0.6));
+        check("depth_strider_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.WATER_MOVEMENT_EFFICIENCY, "depth_strider"), 1));
+        check("jump_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH, "jump"), 0.12));
+
+        fit(player, ArmorPiece.BOOTS, Map.of("soul_speed", 2));
+        BlockPos under = base.below();
+        var was = level.getBlockState(under);
+        level.setBlockAndUpdate(under, net.minecraft.world.level.block.Blocks.SOUL_SOIL.defaultBlockState());
+        ArmorSystem.tick(player);
+        check("soul_speed_chip", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, "soul_speed"), 0.85));
+        level.setBlockAndUpdate(under, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        ArmorSystem.tick(player);
+        check("soul_speed_ends_off_soul_blocks", is(modifier(player, net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, "soul_speed"), 0));
+
+        fit(player, ArmorPiece.BOOTS, Map.of("frost_walker", 2));
+        BlockPos water = under.offset(2, 0, 0);
+        level.setBlockAndUpdate(water.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(water.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(water, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
+        player.setOnGround(true);
+        ArmorSystem.tick(player);
+        check("frost_walker_chip", level.getBlockState(water).is(net.minecraft.world.level.block.Blocks.FROSTED_ICE));
+        level.setBlockAndUpdate(water, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(water.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(under, was);
+
+        fit(player, ArmorPiece.LEGGINGS, Map.of("magnet", 3));
+        var drop = new net.minecraft.world.entity.item.ItemEntity(level, player.getX() + 4, player.getY(), player.getZ(),
+                new ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        drop.setNoPickUpDelay();
+        level.addFreshEntity(drop);
+        int before = energy(player, ArmorPiece.LEGGINGS);
+        ArmorSystem.magnet(player);
+        check("magnet_chip_pulls", drop.distanceToSqr(player) < 1);
+        check("magnet_chip_costs_fe", before - energy(player, ArmorPiece.LEGGINGS) == 50);
+        drop.discard();
+
+        for (ArmorPiece piece : ArmorPiece.values()) {
+            player.setItemSlot(ArcArmorItem.slot(piece), ItemStack.EMPTY);
+        }
+        ArmorSystem.tick(player);
+        check("chips_end_when_armor_comes_off", is(modifier(player, attr, "respiration"), 0));
+    }
+
     private static void run(MinecraftServer server) {
         check("mod_loaded", BarelyCoreMods.isLoaded(ArcArmor.MODID));
         check("arcdriller_loaded", BarelyCoreMods.isLoaded("arcdriller"));
@@ -298,6 +372,13 @@ public final class SelfTest {
         // the script reads see what is worn
         wear(player, "arc", 750_000, Map.of("thorns", 2));
         check("script_reads_worn_armor", com.itmecasey.arcarmor.ScriptReads.of(player).size() == 4);
+
+        chips(player, level, base);
+
+        check("config_values_exist", com.itmecasey.barelycore.api.config.BarelyCoreConfigs.entries(ArcArmor.MODID).size() == 17);
+        for (var entry : com.itmecasey.barelycore.api.config.BarelyCoreConfigs.entries(ArcArmor.MODID)) {
+            LOGGER.info("SELFTEST config {} = {}", entry.name(), entry.value());
+        }
 
         // charging from a battery pack
         player.getInventory().clearContent();

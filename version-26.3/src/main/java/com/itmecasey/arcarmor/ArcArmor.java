@@ -30,6 +30,8 @@ public final class ArcArmor {
     }
 
     public static void init(java.nio.file.Path gameDir) {
+        ArmorConfig.register();
+
         List<Entry<Item>> items = new ArrayList<>();
         for (String name : ArmorNames.items()) {
             items.add(new Entry<>(MODID, name, id -> ModContent.item(name)));
