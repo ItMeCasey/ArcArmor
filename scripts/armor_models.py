@@ -503,18 +503,18 @@ def pixel_shade(u, v, U, V, plain):
     return np.where(edge, .42, tone)
 
 
-def render(t, boxes, yaw, icons, W=520, H=760, pitch=12, arc=(79, 227, 240)):
+def render(t, boxes, yaw, icons, W=520, H=760, pitch=12, arc=(79, 227, 240), span=42, center=18.5, body=BODY, alpha=False):
     cy, sy = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
     cp, sp = np.cos(np.radians(pitch)), np.sin(np.radians(pitch))
     d = np.array([-sy * cp, -sp, -cy * cp])
     right = np.array([cy, 0, -sy])
     up = np.cross(right, d)
-    s, C0 = H / 42., np.array([0, 18.5, 0])
+    s, C0 = H / span, np.array([0, center, 0])
     d = np.where(np.abs(d) < 1e-9, 1e-9, d)
     best = np.full((H, W), 1e9)
     img = np.zeros((H, W, 3)) + np.linspace(.10, .055, H)[:, None, None] * np.array([1, .95, 1.35])
     cyan = np.array(arc) / 255
-    for b in [(*x, "skin", "") for x in BODY] + boxes:
+    for b in [(*x, "skin", "") for x in body] + boxes:
         mat = b[6]
         lo, hi = np.array([b[0], b[2], b[4]]), np.array([b[1], b[3], b[5]])
         cs = np.array([[b[i], b[2 + j], b[4 + k]] for i in (0, 1) for j in (0, 1) for k in (0, 1)]) - C0
@@ -563,7 +563,10 @@ def render(t, boxes, yaw, icons, W=520, H=760, pitch=12, arc=(79, 227, 240)):
                 col = material_color(t, mat)[None] * pixel_shade(u, v, U, V, mat == "skin")[:, None] * shade
         img[y0:y1, x0:x1][hit] = np.clip(col, 0, 1)
         zb[hit] = tn[hit]
-    return Image.fromarray((np.clip(img, 0, 1) * 255).astype("uint8"))
+    out = Image.fromarray((np.clip(img, 0, 1) * 255).astype("uint8"))
+    if alpha:
+        out.putalpha(Image.fromarray(((best < 1e8) * 255).astype("uint8")))
+    return out
 
 
 def font(size):
