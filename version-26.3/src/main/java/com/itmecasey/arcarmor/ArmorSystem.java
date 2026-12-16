@@ -1,0 +1,419 @@
+package com.itmecasey.arcarmor;
+
+import com.itmecasey.arcarmor.item.ArcArmorItem;
+import com.itmecasey.arcdriller.item.ArcDrillItem;
+import com.itmecasey.arcdriller.item.BatteryPackItem;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+
+/** Everything powered armor does on the server: charging, pooling, chips, pushback, flight, the shield and Last Stand. */
+public final class ArmorSystem {
+    private static final class State {
+        int pushbackCooldown;
+        long lastStandReady;
+        boolean flightGranted;
+        boolean slowFall;
+    }
+
+    private static final Map<UUID, State> STATES = new HashMap<>();
+
+    private ArmorSystem() {
+    }
+
+    public static void tick(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            tick(player);
+        }
+    }
+
+    /** One tick for one player. The self test calls this for its fake player. */
+    public static void tick(ServerPlayer player) {
+        State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
+        if (!player.isAlive() || player.isSpectator()) {
+            return;
+        }
+        topUp(player);
+        if (player.tickCount % 10 == 0) {
+            pool(player);
+        }
+        for (ArmorPiece piece : ArmorPiece.values()) {
+            refreshAttributes(Worn.stack(player, piece));
+        }
+        chips(player);
+        if (player.tickCount % 5 == 0) {
+            magnet(player);
+        }
+        if (state.pushbackCooldown > 0) {
+            state.pushbackCooldown--;
+        } else {
+            state.pushbackCooldown = pushback(player);
+        }
+        flight(player, state);
+    }
+
+    private static void topUp(ServerPlayer player) {
+        for (ArmorPiece piece : ArmorPiece.values()) {
+            ItemStack stack = Worn.stack(player, piece);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            int room = Math.min(ArmorRules.TOP_UP_PER_TICK, ArcDrillItem.capacity(stack) - ArcDrillItem.energy(stack));
+            if (room <= 0) {
+                continue;
+            }
+            for (ItemStack carried : player.getInventory().getNonEquipmentItems()) {
+                if (room > 0 && carried.getItem() instanceof BatteryPackItem) {
+                    int taken = Math.min(room, BatteryPackItem.stored(carried));
+                    if (taken > 0) {
+                        BatteryPackItem.store(carried, BatteryPackItem.stored(carried) - taken);
+                        ArcDrillItem.setEnergy(stack, ArcDrillItem.energy(stack) + taken);
+                        room -= taken;
+                    }
+                }
+            }
+        }
+    }
+
+    public static void pool(ServerPlayer player) {
+        if (!Worn.fullSet(player)) {
+            return;
+        }
+        ArmorPiece[] pieces = ArmorPiece.values();
+        int[] energy = new int[pieces.length];
+        int[] capacity = new int[pieces.length];
+        for (int i = 0; i < pieces.length; i++) {
+            ItemStack stack = Worn.stack(player, pieces[i]);
+            energy[i] = ArcDrillItem.energy(stack);
+            capacity[i] = ArcDrillItem.capacity(stack);
+        }
+        int[] shared = ArmorRules.pool(energy, capacity);
+        for (int i = 0; i < pieces.length; i++) {
+            if (shared[i] != energy[i]) {
+                ArcDrillItem.setEnergy(Worn.stack(player, pieces[i]), shared[i]);
+            }
+        }
+    }
+
+    /** A piece without power is weak plain armor. */
+    public static void refreshAttributes(ItemStack stack) {
+        if (stack.getItem() instanceof ArcArmorItem armor) {
+            var wanted = ArcArmorItem.attributes(armor.tier(), armor.piece(), Worn.powered(stack));
+            if (!wanted.equals(stack.get(DataComponents.ATTRIBUTE_MODIFIERS))) {
+                stack.set(DataComponents.ATTRIBUTE_MODIFIERS, wanted);
+            }
+        }
+    }
+
+    private static void modifier(ServerPlayer player, Holder<Attribute> attribute, String name, double amount, AttributeModifier.Operation operation) {
+        AttributeInstance instance = player.getAttribute(attribute);
+        if (instance == null) {
+            return;
+        }
+        var id = ModContent.id("chip/" + name);
+        AttributeModifier current = instance.getModifier(id);
+        if (amount == 0) {
+            if (current != null) {
+                instance.removeModifier(id);
+            }
+        } else if (current == null || current.amount() != amount) {
+            instance.removeModifier(id);
+            instance.addTransientModifier(new AttributeModifier(id, amount, operation));
+        }
+    }
+
+    private static void chips(ServerPlayer player) {
+        var add = AttributeModifier.Operation.ADD_VALUE;
+        var times = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+        ArmorPiece head = ArmorPiece.HELMET, legs = ArmorPiece.LEGGINGS, feet = ArmorPiece.BOOTS;
+        modifier(player, Attributes.OXYGEN_BONUS, "respiration", Worn.level(player, head, "respiration"), add);
+        modifier(player, Attributes.SUBMERGED_MINING_SPEED, "aqua_affinity", 0.8 * Worn.level(player, head, "aqua_affinity"), add);
+        modifier(player, Attributes.SNEAKING_SPEED, "swift_sneak", 0.14 * Worn.level(player, legs, "swift_sneak"), add);
+        modifier(player, Attributes.MOVEMENT_SPEED, "speed", 0.10 * Worn.level(player, legs, "speed"), times);
+        boolean step = Worn.on(player, "step_assist") && !player.isShiftKeyDown();
+        modifier(player, Attributes.STEP_HEIGHT, "step_assist", step ? 0.5 * Worn.level(player, legs, "step_assist") : 0, add);
+        modifier(player, Attributes.FALL_DAMAGE_MULTIPLIER, "feather_falling", -0.15 * Worn.level(player, feet, "feather_falling"), add);
+        modifier(player, Attributes.WATER_MOVEMENT_EFFICIENCY, "depth_strider", Worn.level(player, feet, "depth_strider") / 3.0, add);
+        int jump = Worn.level(player, feet, "jump");
+        modifier(player, Attributes.JUMP_STRENGTH, "jump", 0.06 * jump, add);
+        modifier(player, Attributes.SAFE_FALL_DISTANCE, "jump", jump, add);
+        int soul = Worn.level(player, feet, "soul_speed");
+        boolean onSoul = soul > 0 && player.level().getBlockState(player.blockPosition().below()).is(BlockTags.SOUL_SPEED_BLOCKS);
+        if (soul > 0 && !onSoul) {
+            onSoul = player.level().getBlockState(player.blockPosition()).is(BlockTags.SOUL_SPEED_BLOCKS);
+        }
+        modifier(player, Attributes.MOVEMENT_SPEED, "soul_speed", onSoul ? 0.35 + 0.25 * soul : 0, times);
+        modifier(player, Attributes.MOVEMENT_EFFICIENCY, "soul_speed", onSoul ? 1 : 0, add);
+
+        if (player.tickCount % 20 == 0 && Worn.on(player, "night_vision") && Worn.level(player, head, "night_vision") > 0
+                && Worn.spend(player, head, 20)) {
+            player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, true));
+        }
+        int frost = Worn.level(player, feet, "frost_walker");
+        if (frost > 0 && player.onGround() && !player.isPassenger() && player.tickCount % 2 == 0) {
+            ServerLevel level = player.level();
+            int radius = 2 + frost;
+            BlockPos center = player.blockPosition().below();
+            for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
+                if (pos.distSqr(center) <= radius * radius && level.getBlockState(pos).is(Blocks.WATER)
+                        && level.getFluidState(pos).isSource() && level.getBlockState(pos.above()).isAir()) {
+                    level.setBlockAndUpdate(pos, Blocks.FROSTED_ICE.defaultBlockState());
+                    level.scheduleTick(pos.immutable(), Blocks.FROSTED_ICE, 60 + player.getRandom().nextInt(60));
+                }
+            }
+        }
+    }
+
+    public static void magnet(ServerPlayer player) {
+        int level = Worn.level(player, ArmorPiece.LEGGINGS, "magnet");
+        if (level <= 0 || !Worn.on(player, "magnet") || player.isShiftKeyDown()) {
+            return;
+        }
+        double radius = ArmorRules.magnetRadius(level);
+        ItemStack legs = Worn.stack(player, ArmorPiece.LEGGINGS);
+        int cost = (int) (ArmorRules.MAGNET_FE_PER_STACK
+                * ArmorRules.efficiency(((ArcArmorItem) legs.getItem()).level(legs, "efficiency")));
+        List<ItemEntity> items = player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(radius),
+                item -> item.isAlive() && !item.hasPickUpDelay() && item.distanceToSqr(player) > 1.5);
+        for (ItemEntity item : items) {
+            if (!Worn.spend(player, ArmorPiece.LEGGINGS, cost)) {
+                return;
+            }
+            item.setPos(player.getX(), player.getY() + 0.3, player.getZ());
+            item.setDeltaMovement(Vec3.ZERO);
+        }
+    }
+
+    private static boolean boss(Entity entity) {
+        return entity instanceof WitherBoss || entity instanceof EnderDragon || entity instanceof Warden;
+    }
+
+    /** Throws back hostile mobs in range and returns the cooldown that started, or 0 if nothing was close. */
+    public static int pushback(ServerPlayer player) {
+        int level = Worn.level(player, ArmorPiece.CHESTPLATE, "pushback");
+        if (level <= 0 || !Worn.on(player, "pushback")) {
+            return 0;
+        }
+        double most = ArmorRules.pushbackRadius(level);
+        double radius = Math.min(most, Worn.setting(player, "pushback_radius", (int) most));
+        ItemStack chest = Worn.stack(player, ArmorPiece.CHESTPLATE);
+        int cost = (int) (ArmorRules.PUSHBACK_FE_PER_MOB
+                * ArmorRules.efficiency(((ArcArmorItem) chest.getItem()).level(chest, "efficiency")));
+        int pushed = 0;
+        for (LivingEntity mob : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius),
+                e -> e instanceof Enemy && e.isAlive() && !boss(e))) {
+            if (mob.distanceTo(player) > radius + mob.getBbWidth() / 2 || !Worn.spend(player, ArmorPiece.CHESTPLATE, cost)) {
+                continue;
+            }
+            fling(player, mob, 1.3);
+            pushed++;
+        }
+        if (level >= 4) {
+            for (Projectile shot : player.level().getEntitiesOfClass(Projectile.class, player.getBoundingBox().inflate(radius),
+                    p -> p.isAlive() && p.getOwner() != player)) {
+                Vec3 motion = shot.getDeltaMovement();
+                Vec3 toward = player.getEyePosition().subtract(shot.position());
+                if (motion.lengthSqr() > 0.04 && motion.dot(toward) > 0 && Worn.spend(player, ArmorPiece.CHESTPLATE, cost)) {
+                    shot.setDeltaMovement(motion.scale(-0.6));
+                    shot.needsSync = true;
+                    pushed++;
+                }
+            }
+        }
+        if (pushed == 0) {
+            return 0;
+        }
+        burst(player, radius);
+        return ArmorRules.pushbackCooldownTicks(level);
+    }
+
+    private static void fling(LivingEntity from, LivingEntity mob, double strength) {
+        Vec3 away = mob.position().subtract(from.position());
+        double length = Math.max(0.001, Math.sqrt(away.x * away.x + away.z * away.z));
+        mob.setDeltaMovement(away.x / length * strength, 0.42, away.z / length * strength);
+        mob.needsSync = true;
+    }
+
+    private static void burst(ServerPlayer player, double radius) {
+        ServerLevel level = player.level();
+        int points = (int) (radius * 14);
+        for (int i = 0; i < points; i++) {
+            double angle = Math.PI * 2 * i / points;
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + Math.cos(angle) * radius, player.getY() + 0.6,
+                    player.getZ() + Math.sin(angle) * radius, 2, 0.05, 0.25, 0.05, 0.15);
+        }
+        level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35F, 1.7F);
+    }
+
+    public static void flight(ServerPlayer player) {
+        flight(player, STATES.computeIfAbsent(player.getUUID(), id -> new State()));
+    }
+
+    private static void flight(ServerPlayer player, State state) {
+        var abilities = player.getAbilities();
+        boolean creative = player.isCreative();
+        int level = Worn.level(player, ArmorPiece.CHESTPLATE, "flight");
+        ItemStack chest = Worn.stack(player, ArmorPiece.CHESTPLATE);
+        boolean enough = level > 0 && Worn.on(player, "flight")
+                && ArmorRules.spendable(ArcDrillItem.energy(chest), ArcDrillItem.capacity(chest)) > 0;
+        if (enough && !creative) {
+            float speed = ArmorRules.flightSpeed(level, Worn.setting(player, "flight_speed", 100));
+            if (!abilities.mayfly || abilities.getFlyingSpeed() != speed) {
+                abilities.mayfly = true;
+                abilities.setFlyingSpeed(speed);
+                player.onUpdateAbilities();
+            }
+            state.flightGranted = true;
+            if (abilities.flying && player.tickCount % 20 == 0) {
+                Worn.spend(player, ArmorPiece.CHESTPLATE, ArmorRules.flightCost(level,
+                        ((ArcArmorItem) chest.getItem()).level(chest, "efficiency")));
+            }
+            if (abilities.flying && player.tickCount % 2 == 0) {
+                player.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() - 0.1, player.getZ(),
+                        3, 0.18, 0.05, 0.18, 0.02);
+            }
+        } else if (state.flightGranted) {
+            state.flightGranted = false;
+            if (!creative) {
+                state.slowFall = abilities.flying;
+                abilities.mayfly = false;
+                abilities.flying = false;
+                abilities.setFlyingSpeed(0.05F);
+                player.onUpdateAbilities();
+            }
+        }
+        if (state.slowFall) {
+            if (player.onGround() || player.isInWater() || creative) {
+                state.slowFall = false;
+            } else {
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, true, false, true));
+                player.fallDistance = 0;
+            }
+        }
+    }
+
+    /** True if the shield takes a share of this kind of damage. */
+    public static boolean covered(DamageSource source) {
+        return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && !source.is(DamageTypes.DROWN) && !source.is(DamageTypes.STARVE)
+                && !source.is(DamageTypes.FELL_OUT_OF_WORLD) && !source.is(DamageTypes.GENERIC_KILL);
+    }
+
+    /** Runs the shield, Thorns and lightning immunity on damage about to be dealt. Returns the damage that still gets through. */
+    public static float damage(ServerPlayer player, DamageSource source, float amount) {
+        if (amount <= 0 || player.isCreative() || player.isSpectator()) {
+            return amount;
+        }
+        if (source.is(DamageTypes.LIGHTNING_BOLT) && lightningProof(player)) {
+            return 0;
+        }
+        int thorns = Worn.level(player, ArmorPiece.CHESTPLATE, "thorns");
+        if (thorns > 0 && source.getEntity() instanceof LivingEntity attacker && attacker != player
+                && !source.is(DamageTypes.THORNS) && Worn.spend(player, ArmorPiece.CHESTPLATE, 200)) {
+            attacker.hurtServer(player.level(), player.damageSources().thorns(player), 1.0F + thorns);
+            player.level().sendParticles(ParticleTypes.ELECTRIC_SPARK, attacker.getX(), attacker.getY() + attacker.getBbHeight() / 2,
+                    attacker.getZ(), 12, 0.3, 0.4, 0.3, 0.2);
+        }
+        if (!covered(source) || !Worn.on(player, "shield")) {
+            return amount;
+        }
+        double absorbed = 0;
+        for (ArmorPiece piece : ArmorPiece.values()) {
+            ItemStack stack = Worn.stack(player, piece);
+            if (!Worn.powered(stack)) {
+                continue;
+            }
+            ArcArmorItem armor = (ArcArmorItem) stack.getItem();
+            double price = armor.tier().energyPerHeart * ArmorRules.efficiency(armor.level(stack, "efficiency"))
+                    * ArmorRules.protection(armor.level(stack, "protection"));
+            if (source.is(DamageTypeTags.IS_FIRE)) {
+                price *= ArmorRules.protection(armor.level(stack, "fire_protection"));
+            }
+            if (source.is(DamageTypeTags.IS_EXPLOSION)) {
+                price *= ArmorRules.protection(armor.level(stack, "blast_protection"));
+            }
+            if (source.is(DamageTypeTags.IS_PROJECTILE)) {
+                price *= ArmorRules.protection(armor.level(stack, "projectile_protection"));
+            }
+            double wanted = amount * piece.share * armor.tier().setAbsorption / 10_000.0;
+            int energy = ArcDrillItem.energy(stack);
+            ArmorRules.Absorbed part = ArmorRules.absorb(wanted, Math.max(1, price),
+                    ArmorRules.spendable(energy, ArcDrillItem.capacity(stack)));
+            if (part.cost() > 0) {
+                ArcDrillItem.setEnergy(stack, energy - part.cost());
+                absorbed += part.damage();
+            }
+        }
+        if (absorbed > 0) {
+            ServerLevel level = player.level();
+            Vec3 from = source.getSourcePosition();
+            Vec3 side = from == null ? Vec3.ZERO : from.subtract(player.position()).normalize().scale(0.7);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX() + side.x, player.getY() + 1.1, player.getZ() + side.z,
+                    14, 0.25, 0.45, 0.25, 0.1);
+            level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.8F, 1.4F);
+        }
+        return (float) (amount - absorbed);
+    }
+
+    public static boolean lightningProof(LivingEntity entity) {
+        for (ArmorPiece piece : ArmorPiece.values()) {
+            ItemStack stack = Worn.stack(entity, piece);
+            if (!Worn.powered(stack) || ((ArcArmorItem) stack.getItem()).tier().ordinal() < ArmorTier.STORM.ordinal()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Last Stand: true if the player's death was stopped. */
+    public static boolean lastStand(ServerPlayer player, DamageSource source) {
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || Worn.level(player, ArmorPiece.CHESTPLATE, "last_stand") <= 0) {
+            return false;
+        }
+        State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
+        long now = player.level().getGameTime();
+        if (now < state.lastStandReady || !Worn.spend(player, ArmorPiece.CHESTPLATE, ArmorRules.LAST_STAND_FE)) {
+            return false;
+        }
+        state.lastStandReady = now + ArmorRules.LAST_STAND_COOLDOWN_TICKS;
+        player.setHealth(ArmorRules.LAST_STAND_HEALTH);
+        player.clearFire();
+        for (LivingEntity mob : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(8),
+                e -> e instanceof Enemy && e.isAlive() && !boss(e))) {
+            fling(player, mob, 2.0);
+        }
+        burst(player, 4);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.2F);
+        return true;
+    }
+}

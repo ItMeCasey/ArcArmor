@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "arcarmor:storm_plating",
+  "base": "arcarmor:arc_chestplate",
+  "addition": "arcdriller:control_board",
+  "result": {
+    "id": "arcarmor:storm_chestplate"
+  }
+}

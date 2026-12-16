@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "arcarmor:singularity_plating",
+  "base": "arcarmor:storm_chestplate",
+  "addition": "arcarmor:thruster_nozzle",
+  "result": {
+    "id": "arcarmor:singularity_chestplate"
+  }
+}
