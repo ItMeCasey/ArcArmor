@@ -8,7 +8,7 @@ Spend: none
 - [x] Design plan and decisions written (w:1)
 - [x] NeoForge 26.3 module builds on Barely Core with unit tests and a self test (w:2)
 - [x] Local repository, license and readme (w:1)
-- [ ] GitHub repository (w:1)
+- [x] GitHub repository (w:1)
 - [ ] CI and release workflows (w:2)
 
 ## Armor core
