@@ -17,7 +17,7 @@ public final class ArcArmorClient {
     public static void init() {
         BarelyCoreClient.screen(Menus.SETTINGS, ArmorSettingsScreen::new);
         // core-bypass: the vanilla object Barely Core's keyMapping() takes
-        KeyMapping key = new KeyMapping("key.arcarmor.settings", InputConstants.KEY_J, KeyMapping.Category.register(Identifier.fromNamespaceAndPath("arcarmor", "main")));
+        KeyMapping key = new KeyMapping("key.arcarmor.settings", InputConstants.KEY_F6, KeyMapping.Category.register(Identifier.fromNamespaceAndPath("arcarmor", "main")));
         BarelyCoreClient.keyMapping(key, minecraft -> BarelyCorePayloads.sendToServer(OpenSettingsPayload.INSTANCE));
     }
 }
