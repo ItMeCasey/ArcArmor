@@ -1,0 +1,57 @@
+name: Armor looks wrong
+description: A piece, a chip, a glow, an effect or the HUD draws incorrectly.
+title: "[Visual] "
+labels: ["rendering"]
+body:
+  - type: dropdown
+    id: what
+    attributes:
+      label: What looks wrong?
+      options:
+        - An armor piece
+        - A fitted chip
+        - The arc glow or color
+        - Shield hit or shield break
+        - Pushback ring
+        - Flight thrusters
+        - The HUD
+        - A screen
+    validations:
+      required: true
+  - type: input
+    id: tier
+    attributes:
+      label: Which tier and piece?
+      placeholder: Singularity chestplate
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or video
+      description: Drag it in here.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Arc Armor version
+      description: From the jar's file name or the mod list.
+    validations:
+      required: true
+  - type: input
+    id: driller
+    attributes:
+      label: Arc Driller and Barely Core versions
+    validations:
+      required: true
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft and loader versions
+      placeholder: Minecraft ..., loader ...
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Shaders, resource packs and other mods
+      description: Shader and player-model mods are the most likely to matter.

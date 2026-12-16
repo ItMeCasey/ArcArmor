@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Wiki
+    url: https://itmecasey.com/wiki/arcarmor/
+    about: Tiers, chips, the shield, recipes and settings.
+  - name: Arc Driller issues
+    url: https://github.com/ItMeCasey/ArcDriller/issues
+    about: For the drill, the Assembly Table, the Charging Station, the Arc Generator or Battery Packs.

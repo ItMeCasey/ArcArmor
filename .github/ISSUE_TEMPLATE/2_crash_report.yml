@@ -1,0 +1,55 @@
+name: Crash report
+description: The game or the server crashed or won't start, and Arc Armor may be involved.
+title: "[Crash] "
+labels: ["crash"]
+body:
+  - type: input
+    id: crash
+    attributes:
+      label: Crash report link
+      description: Upload the file from your `crash-reports` folder to https://mclo.gs or a GitHub gist and paste the link.
+      placeholder: https://mclo.gs/...
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When does it crash?
+      placeholder: On startup / when I put the chestplate on / when I open the armor settings
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Arc Armor version
+      description: From the jar's file name or the mod list.
+    validations:
+      required: true
+  - type: input
+    id: driller
+    attributes:
+      label: Arc Driller and Barely Core versions
+    validations:
+      required: true
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft and loader versions
+      placeholder: Minecraft ..., loader ...
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Which side crashed?
+      options:
+        - The game (client)
+        - A dedicated server
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The mods in your instance, or a link to your modpack.

@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in Arc Armor doesn't work the way it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the game crashed, use **Crash report** instead. If the armor or an effect looks wrong, use **Armor looks wrong**.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected to see.
+      placeholder: I wear a full Storm set with power in it and a zombie still does full damage.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Put on ...
+        2. Fit ... on the Assembly Table
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Arc Armor version
+      description: From the jar's file name or the mod list.
+    validations:
+      required: true
+  - type: input
+    id: driller
+    attributes:
+      label: Arc Driller and Barely Core versions
+    validations:
+      required: true
+  - type: input
+    id: minecraft
+    attributes:
+      label: Minecraft and loader versions
+      placeholder: Minecraft ..., loader ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Single player
+        - A dedicated server
+        - A LAN world
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The mods in your instance, or a link to your modpack. Armor, flight and damage mods matter most here.
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "`logs/latest.log`. For a long log, upload it to https://mclo.gs and paste the link."
+      render: text
