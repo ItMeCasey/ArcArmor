@@ -2,7 +2,7 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet |
+| Project ID | 1878753 |
 | Name | Arc Armor |
 | Slug / URL | `arc-armor` |
 | Mod id | `arcarmor` |
@@ -15,6 +15,7 @@
 | Required dependencies | Arc Driller (`arc-driller`), Barely Core (`barely-core`) |
 | License | MIT |
 | Source / Issues | https://github.com/ItMeCasey/ArcArmor and `/issues` |
+| Wiki | https://itmecasey.com/wiki/arcarmor/ |
 
 ### One-line description
 
