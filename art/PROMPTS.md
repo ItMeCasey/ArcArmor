@@ -438,26 +438,12 @@ Check of Barely Core's glyph list (`BarelyCore-worktrees/core-v2-neoforge-26.3/d
 | Low power | `Glyph.WARNING` |
 | Helmet indicator | `Glyph.HELMET` |
 | Chestplate indicator | `Glyph.SHIRT` |
-| Leggings indicator | **missing**: add to Core's atlas (prompt below) |
-| Boots indicator | **missing**: add to Core's atlas (prompt below) |
+| Leggings indicator | `Glyph.LEGGINGS` (Core 2026.12.6) |
+| Boots indicator | `Glyph.BOOTS` (Core 2026.12.6) |
 
 Everything else needs no icon art. The mockups below are layout references; the screens are drawn in code with Core.
 
 
-#### Leggings glyph (for Core's atlas)
-
-`ui/glyph_leggings.png` · 32x32
-
-```text
-Single UI glyph: a pair of armor leggings seen from the front (waistband and two legs). Pure white silhouette on a transparent background, 32x32 pixel grid scaled up to 512x512, about 3 px safe margin, simple bold shape matching a flat monochrome icon set that already has a helmet and a shirt. No shading, no color, no outline box, no text.
-```
-
-#### Boots glyph (for Core's atlas)
-
-`ui/glyph_boots.png` · 32x32
-
-```text
-Single UI glyph: a pair of armor boots seen from the side, one slightly behind the other. Pure white silhouette on a transparent background, 32x32 pixel grid scaled up to 512x512, about 3 px safe margin, simple bold shape matching a flat monochrome icon set that already has a helmet and a shirt. No shading, no color, no outline box, no text.
 ```
 
 #### Settings screen with arc color picker
