@@ -34,7 +34,7 @@ def launcher(*args):
 VIEWER = sys.argv[1] if len(sys.argv) > 1 else ""
 setting = f"ARCARMOR_SHOTS={VIEWER or 1}"
 # a second argument adds mods to the run, e.g. "ui smwti"
-MODS = sys.argv[2] if len(sys.argv) > 2 else ("bei" if VIEWER == "bei" else "")
+MODS = sys.argv[2] if len(sys.argv) > 2 else (VIEWER if VIEWER in ("bei", "jei", "rei") else "")
 mods = f" -PdevMods={MODS}" if MODS else ""
 command = f'cd /d "{FOLDER}" && set "{setting}"&& {GRADLE} runClient -PdevTools{mods} --no-daemon'
 if LOG.exists():

@@ -17,8 +17,5 @@ dist/
 __pycache__/
 *.pyc
 
-# Arc Driller's jar for the dev build until it is on the private Maven
-*/libs/
-
 # Generated source art, large; kept local
 art/source/

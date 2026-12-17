@@ -1,0 +1,14 @@
+{
+  "id": "arcarmor",
+  "name": "Arc Armor",
+  "maven": false,
+  "checks": ["python scripts/check_core_usage.py"],
+  "curseforge": {
+    "project_id": 1878753,
+    "requires": ["barely-core", "arc-driller"]
+  },
+  "selftest": {
+    "task": "runGameTestServer",
+    "args": ["-PdevTools"]
+  }
+}

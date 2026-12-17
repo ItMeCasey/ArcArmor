@@ -74,7 +74,7 @@ public final class ArmorTour {
                 ground = minecraft.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
                 switch (System.getenv("ARCARMOR_SHOTS")) {
                     case "fps" -> fps();
-                    case "bei" -> viewer();
+                    case "bei", "jei", "rei" -> viewer(System.getenv("ARCARMOR_SHOTS"));
                     case "f6" -> key();
                     case "ui" -> ui();
                     case "todo" -> todo();
@@ -202,7 +202,7 @@ public final class ArmorTour {
     }
 
     /** The Assembly Table category in BEI, with this mod's recipes in it. */
-    private static void viewer() {
+    private static void viewer(String viewer) {
         then(100, () -> Minecraft.getInstance().gui.setScreen(
                 new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
         then(40, () -> {
@@ -211,12 +211,16 @@ public final class ArmorTour {
             LOGGER.info("ARCARMOR-VIEWER-RESULT {} assembly pages, {} from arcarmor; first: {}", pages.size(), ours,
                     pages.isEmpty() ? "" : pages.get(0));
             try {
-                Class.forName("com.itmecasey.bei.client.RecipePopup").getMethod("openType", String.class).invoke(null, "arcdriller:assembly");
+                switch (viewer) {
+                    case "bei" -> Class.forName("com.itmecasey.bei.client.RecipePopup").getMethod("openType", String.class).invoke(null, "arcdriller:assembly");
+                    case "jei" -> Class.forName("com.itmecasey.arcdriller.compat.jei.ArcJeiPlugin").getMethod("show").invoke(null);
+                    default -> Class.forName("com.itmecasey.arcdriller.compat.rei.ArcReiPlugin").getMethod("show").invoke(null);
+                }
             } catch (ReflectiveOperationException e) {
-                LOGGER.error("ARCARMOR-SHOTS could not open bei", e);
+                LOGGER.error("ARCARMOR-SHOTS could not open " + viewer, e);
             }
         });
-        shot(80, "bei");
+        shot(80, viewer);
         then(40, () -> {
             LOGGER.info("ARCARMOR-SHOTS done");
             Minecraft.getInstance().stop();
