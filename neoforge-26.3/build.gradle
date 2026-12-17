@@ -113,4 +113,6 @@ dependencies {
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
     // ModJS in the dev runs: -PmodjsJar=<path>
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
+    // BEI in the dev runs: -PdevMods=bei takes the jar from devlibs/
+    if (project.findProperty('devMods') == 'bei') localRuntime fileTree('devlibs').matching { include 'bei-*.jar' }
 }

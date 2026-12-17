@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-15
-Summary: Arc Armor builds on NeoForge 26.3 with all 16 pieces rendering in 3D, chips, shield, abilities, HUD and settings; custom effects, sounds, config and release work remain.
+Updated: 2026-12-16
+Summary: Arc Armor builds on NeoForge 26.3 with all 16 pieces rendering in 3D, chips, shield, abilities, HUD and settings; effects, config and sound events are in; Casey's sound picks and playtest, CI and the first beta remain.
 Spend: none
 
 ## Foundation
@@ -20,9 +20,9 @@ Spend: none
 
 ## Chips
 - [x] Protection chips, Capacity and Efficiency (w:3)
-- [~] Helmet chips (w:2)
-- [~] Leggings chips, including Magnet (w:3)
-- [~] Boots chips (w:3)
+- [x] Helmet chips (w:2)
+- [x] Leggings chips, including Magnet (w:3)
+- [x] Boots chips (w:3)
 - [x] Thorns (w:2)
 - [x] Pushback with projectile deflection (w:4)
 - [x] Creative flight with slow fall (w:4)
@@ -36,20 +36,21 @@ Spend: none
 - [x] Tintable glow and arc color picker (w:4)
 - [x] Shield, thruster and pushback effects from the sprite sheets (w:4)
 - [x] Settings screen and HUD (w:4)
-- [ ] Sound effects (w:2)
+- [~] Sound effects: events wired with Arc Effects sounds as defaults, waiting for Casey's picks (w:2)
 
 ## Compatibility and tooling
-- [~] BEI, JEI, REI and EMI where a 26.3 build exists: recipes use Arc Driller's category, not yet opened in a viewer (w:3)
+- [~] BEI, JEI, REI and EMI where a 26.3 build exists: all 44 recipes checked in BEI, JEI and REI not opened yet (w:3)
 - [ ] SMWTI or Jade info (w:1)
 - [x] ModJS global with docs and tests (w:4)
 - [~] KubeJS bridge (w:2)
 
 ## Config
-- [ ] Numbers in a config file (w:2)
+- [x] Numbers in a config file (w:2)
 
 ## Testing and release
 - [~] Client check with screenshots (w:3)
 - [x] Branding and listing text (w:2)
 - [x] Wiki built, including Compatibility and Scripting pages (w:3)
 - [x] Wiki live (w:1)
+- [ ] Casey plays the NeoForge 26.3 build (w:2)
 - [ ] First CurseForge beta (w:2)

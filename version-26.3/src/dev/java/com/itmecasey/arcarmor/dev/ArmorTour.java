@@ -72,7 +72,11 @@ public final class ArmorTour {
             if (minecraft.level != null && minecraft.player != null && minecraft.gui.screen() == null && ++idle > 60) {
                 planned = true;
                 ground = minecraft.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
-                plan();
+                switch (System.getenv("ARCARMOR_SHOTS")) {
+                    case "fps" -> fps();
+                    case "bei" -> viewer();
+                    default -> plan();
+                }
             }
         } else if (wait > 0) {
             wait--;
@@ -132,6 +136,88 @@ public final class ArmorTour {
 
     private static void look(double x, double height, double z, float yaw, float pitch) {
         server("tp @p " + x + " " + (ground + height) + " " + z + " " + yaw + " " + pitch);
+    }
+
+    private static int thrust;
+    private static long frames;
+    private static int samples;
+
+    /** Average frames a second in flight: with the thrusters burning, without them, and without armor, twice over. */
+    private static void fps() {
+        BarelyCoreClient.tick(minecraft -> {
+            if (thrust > 0 && minecraft.player != null && ++thrust % 5 == 0) {
+                effect(3, 0);
+            }
+        });
+        then(1, () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.options.enableVsync().set(false);
+            minecraft.options.framerateLimit().set(260);
+            server("time set noon", "weather clear", "kill @e[type=!player]", "clear @p");
+            hud(true);
+            minecraft.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            onServer(server -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+                player.getAbilities().flying = true;
+                player.setNoGravity(true);
+                player.onUpdateAbilities();
+            });
+            server("tp @p 0.5 " + (ground + 4) + " 0.5 0 8");
+        });
+        then(400, () -> { });
+        for (int round = 1; round <= 2; round++) {
+            phase(round + " armor+thrusters", true, true);
+            phase(round + " armor", true, false);
+            phase(round + " no armor", false, false);
+        }
+        then(10, () -> {
+            LOGGER.info("ARCARMOR-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
+    private static void phase(String label, boolean armor, boolean thrusters) {
+        then(2, () -> {
+            String[] slots = {"armor.head", "armor.chest", "armor.legs", "armor.feet"};
+            for (ArmorPiece piece : ArmorPiece.values()) {
+                server("item replace entity @p " + slots[piece.ordinal()] + " with "
+                        + (armor ? piece(ArmorTier.SINGULARITY, piece, false) : "minecraft:air"));
+            }
+            thrust = thrusters ? 1 : 0;
+        });
+        then(100, () -> {
+            frames = 0;
+            samples = 0;
+        });
+        for (int i = 0; i < 20; i++) {
+            then(20, () -> {
+                frames += Minecraft.getInstance().getFps();
+                samples++;
+            });
+        }
+        then(1, () -> LOGGER.info("ARCARMOR-FPS {}: {}", label, frames / samples));
+    }
+
+    /** The Assembly Table category in BEI, with this mod's recipes in it. */
+    private static void viewer() {
+        then(100, () -> Minecraft.getInstance().gui.setScreen(
+                new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+        then(40, () -> {
+            var pages = com.itmecasey.arcdriller.compat.AssemblyPages.pages();
+            long ours = pages.stream().filter(page -> page.toString().contains("arcarmor")).count();
+            LOGGER.info("ARCARMOR-VIEWER-RESULT {} assembly pages, {} from arcarmor; first: {}", pages.size(), ours,
+                    pages.isEmpty() ? "" : pages.get(0));
+            try {
+                Class.forName("com.itmecasey.bei.client.RecipePopup").getMethod("openType", String.class).invoke(null, "arcdriller:assembly");
+            } catch (ReflectiveOperationException e) {
+                LOGGER.error("ARCARMOR-SHOTS could not open bei", e);
+            }
+        });
+        shot(80, "bei");
+        then(40, () -> {
+            LOGGER.info("ARCARMOR-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
     }
 
     private static void plan() {

@@ -17,7 +17,7 @@ DESKTOP = "AATest"
 # no toasts or popups in the frames
 OPTIONS = FOLDER / "run" / "options.txt"
 OPTIONS.parent.mkdir(parents=True, exist_ok=True)
-wanted = {"tutorialStep": "none", "onboardAccessibility": "false", "skipMultiplayerWarning": "true", "joinedFirstServer": "true"}
+wanted = {"tutorialStep": "none", "onboardAccessibility": "false", "skipMultiplayerWarning": "true", "joinedFirstServer": "true", "inactivityFpsLimit": "\"minimized\""}
 lines = OPTIONS.read_text().splitlines() if OPTIONS.exists() else []
 lines = [l for l in lines if l.split(":")[0] not in wanted] + [f"{k}:{v}" for k, v in wanted.items()]
 OPTIONS.write_text("\n".join(lines) + "\n")
@@ -32,9 +32,9 @@ def launcher(*args):
 
 # "python client_tour.py jei" (or bei, rei) pictures the recipe viewer pages instead of running the tour
 VIEWER = sys.argv[1] if len(sys.argv) > 1 else ""
-setting = f"ARCARMOR_VIEWER={VIEWER}" if VIEWER else "ARCARMOR_SHOTS=1"
+setting = f"ARCARMOR_SHOTS={VIEWER or 1}"
 # a second argument adds mods to the run, e.g. "ui smwti"
-MODS = sys.argv[2] if len(sys.argv) > 2 else VIEWER
+MODS = sys.argv[2] if len(sys.argv) > 2 else ("bei" if VIEWER == "bei" else "")
 mods = f" -PdevMods={MODS}" if MODS else ""
 command = f'cd /d "{FOLDER}" && set "{setting}"&& {GRADLE} runClient -PdevTools{mods} --no-daemon'
 if LOG.exists():
@@ -56,7 +56,7 @@ finally:
     launcher("-Kill")
 text = LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
 for line in text.splitlines():
-    if any(key in line for key in ("ARCARMOR-SHOTS done", "ARCARMOR-VIEWER-RESULT", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
+    if any(key in line for key in ("ARCARMOR-SHOTS done", "ARCARMOR-VIEWER-RESULT", "ARCARMOR-FPS", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
         print(line[:220])
 print("frames:", len(list((FOLDER / "run" / "screenshots").glob("arcarmor_*.png"))), "exit", result)
 sys.exit(result)
