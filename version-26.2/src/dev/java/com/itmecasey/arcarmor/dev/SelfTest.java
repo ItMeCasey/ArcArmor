@@ -52,10 +52,10 @@ public final class SelfTest {
             if (ticks[0] < 0) {
                 return;
             }
-            if (++ticks[0] < 40 && !server.overworld().isPositionEntityTicking(server.overworld().getRespawnData().pos())) {
+            if (++ticks[0] < 6 && !server.overworld().isPositionEntityTicking(server.overworld().getRespawnData().pos())) {
                 // chunks load on other threads and these ticks are unthrottled, so give them real time
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(700);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }

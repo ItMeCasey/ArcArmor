@@ -62,6 +62,14 @@ public final class SelfTest {
         });
         int[] ticks = {0};
         BarelyCoreEvents.serverTick(server -> {
+            if (result < 0 && ticks[0] < 6) {
+                // chunks load on other threads and a game test server's ticks are unthrottled, so give them real time
+                try {
+                    Thread.sleep(700);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
             if (result >= 0 || ++ticks[0] < 2
                     || !server.overworld().areEntitiesLoaded(ChunkPos.asLong(server.overworld().getSharedSpawnPos()))) {
                 return;
