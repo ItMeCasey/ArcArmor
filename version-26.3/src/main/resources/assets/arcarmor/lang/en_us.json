@@ -75,5 +75,10 @@
   "subtitles.arcarmor.equip_arc": "Equip: Arc",
   "subtitles.arcarmor.equip_storm": "Equip: Storm",
   "subtitles.arcarmor.equip_singularity": "Equip: Singularity",
-  "subtitles.arcarmor.thorns_zap": "Thorns zap"
+  "subtitles.arcarmor.thorns_zap": "Thorns zap",
+  "gui.arcarmor.magnet_range": "Magnet Range",
+  "gui.arcarmor.armor_vertical": "Armor: Vertical",
+  "gui.arcarmor.armor_horizontal": "Armor: Horizontal",
+  "gui.arcarmor.shield_vertical": "Shield: Vertical",
+  "gui.arcarmor.shield_horizontal": "Shield: Horizontal"
 }

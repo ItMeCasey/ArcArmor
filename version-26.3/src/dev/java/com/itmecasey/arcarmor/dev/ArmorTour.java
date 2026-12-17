@@ -77,6 +77,7 @@ public final class ArmorTour {
                     case "bei" -> viewer();
                     case "f6" -> key();
                     case "ui" -> ui();
+                    case "todo" -> todo();
                     default -> plan();
                 }
             }
@@ -286,6 +287,115 @@ public final class ArmorTour {
         });
         then(20, () -> {
             com.itmecasey.arcarmor.client.HudPosition.reset();
+            LOGGER.info("ARCARMOR-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
+    private static int flying;
+    private static int flinch;
+    private static float lowest;
+
+    private static void press(int button) {
+        var widget = widget(com.itmecasey.barelycore.api.client.widget.TextButton.class, button);
+        drag(Minecraft.getInstance().gui.screen(), widget.getX() + 20, widget.getY() + 6, widget.getX() + 20, widget.getY() + 6);
+    }
+
+    /** The settings additions, the HUD layouts, fire without a flinch, Last Stand, and pictures of the flames in flight. */
+    private static void todo() {
+        var pieces = com.itmecasey.arcarmor.client.HudPosition.Part.PIECES;
+        var shield = com.itmecasey.arcarmor.client.HudPosition.Part.SHIELD;
+        BarelyCoreClient.tick(minecraft -> {
+            if (minecraft.player == null) {
+                return;
+            }
+            flinch = Math.max(flinch, minecraft.player.hurtTime);
+            lowest = Math.min(lowest, minecraft.player.getHealth());
+            if (flying > 0 && ++flying % 4 == 0) {
+                minecraft.player.getAbilities().flying = true;
+                effect(3, 0);
+            }
+        });
+        then(20, () -> {
+            com.itmecasey.arcarmor.client.HudPosition.reset();
+            server("time set noon", "gamemode survival @p");
+            String[] slots = {"armor.head", "armor.chest", "armor.legs", "armor.feet"};
+            for (ArmorPiece piece : ArmorPiece.values()) {
+                server("item replace entity @p " + slots[piece.ordinal()] + " with " + piece(ArmorTier.SINGULARITY, piece, false));
+            }
+        });
+        then(60, () -> net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.f6")));
+        then(40, () -> {
+            var slider = widget(com.itmecasey.barelycore.api.client.widget.ValueSlider.class, 2);
+            drag(Minecraft.getInstance().gui.screen(), slider.getX() + 38, slider.getY() + 6, slider.getX() + 5, slider.getY() + 6);
+        });
+        then(30, () -> result("magnet_slider", setting("magnet_range") == 1, setting("magnet_range")));
+        then(5, () -> {
+            var picker = widget(com.itmecasey.barelycore.api.client.widget.ColorPicker.class, 0);
+            drag(Minecraft.getInstance().gui.screen(), picker.getX() + 2 * 13 + 6, picker.getY() + 6, picker.getX() + 2 * 13 + 6, picker.getY() + 6);
+        });
+        then(30, () -> result("color", setting("color") == 0xC74EBD, Integer.toHexString(setting("color"))));
+        shot(5, "todo_settings");
+        then(5, () -> press(0));
+        then(30, () -> {
+            press(0);
+        });
+        then(10, () -> press(1));
+        then(10, () -> {
+            result("hud_turns", com.itmecasey.arcarmor.client.HudPosition.horizontal(pieces) && !com.itmecasey.arcarmor.client.HudPosition.horizontal(shield), "");
+            var screen = Minecraft.getInstance().gui.screen();
+            int[] at = com.itmecasey.arcarmor.client.HudPosition.at(pieces, screen.width, screen.height, 4);
+            drag(screen, at[0] + 8, at[1] + 8, screen.width / 3, screen.height - 6);
+            int[] bar = com.itmecasey.arcarmor.client.HudPosition.at(shield, screen.width, screen.height, 4);
+            drag(screen, bar[0] + 2, bar[1] + 70, screen.width - 12, screen.height / 2);
+        });
+        shot(20, "todo_hud_edit");
+        then(5, () -> press(3));
+        shot(30, "todo_hud_horizontal");
+        then(5, () -> {
+            com.itmecasey.arcarmor.client.HudPosition.turn(pieces);
+            var window = Minecraft.getInstance().getWindow();
+            com.itmecasey.arcarmor.client.HudPosition.move(pieces, window.getGuiScaledWidth() - 23, 60, window.getGuiScaledWidth(), window.getGuiScaledHeight(), 4);
+        });
+        shot(30, "todo_hud_right");
+        then(5, () -> {
+            com.itmecasey.arcarmor.client.HudPosition.reset();
+            server("damage @p 6 minecraft:in_fire");
+        });
+        then(8, () -> {
+            flinch = 0;
+            lowest = 20;
+            server("damage @p 20 minecraft:in_fire");
+        });
+        then(30, () -> result("fire_no_flinch", flinch == 0 && lowest < 20,
+                "hurtTime " + flinch + ", lowest health " + lowest));
+        then(40, () -> onServer(server -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+            ItemStack chest = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            ((com.itmecasey.arcdriller.item.ArcTool) chest.getItem()).applyAugments(chest, java.util.Map.of("last_stand", 1), server.registryAccess());
+            player.hurtServer(player.level(), player.damageSources().magic(), 10_000.0F);
+        }));
+        then(30, () -> {
+            var player = Minecraft.getInstance().player;
+            result("last_stand", player.isAlive() && player.getHealth() > 0, player.getHealth());
+        });
+        then(5, () -> {
+            server("tp @p 0.5 " + (ground + 5) + " 0.5 0 10");
+            onServer(server -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+                player.getAbilities().mayfly = true;
+                player.getAbilities().flying = true;
+                player.setNoGravity(true);
+                player.onUpdateAbilities();
+            });
+            flying = 1;
+            hud(false);
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        });
+        shot(80, "todo_flight_back");
+        then(5, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+        shot(40, "todo_flight_front");
+        then(20, () -> {
             LOGGER.info("ARCARMOR-SHOTS done");
             Minecraft.getInstance().stop();
         });

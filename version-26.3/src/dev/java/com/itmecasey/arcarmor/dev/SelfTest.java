@@ -167,6 +167,10 @@ public final class SelfTest {
         ArmorSystem.magnet(player);
         check("magnet_chip_pulls", drop.distanceToSqr(player) < 1);
         check("magnet_chip_costs_fe", before - energy(player, ArmorPiece.LEGGINGS) == 50);
+        drop.setPos(player.getX() + 4, player.getY(), player.getZ());
+        Worn.stack(player, ArmorPiece.LEGGINGS).set(ModContent.SETTINGS, Map.of("magnet_range", 2));
+        ArmorSystem.magnet(player);
+        check("magnet_range_setting_limits_the_pull", drop.distanceToSqr(player) > 9);
         drop.discard();
 
         for (ArmorPiece piece : ArmorPiece.values()) {
@@ -360,6 +364,15 @@ public final class SelfTest {
         ArmorSystem.pushback(player);
         check("pushback_draws_its_ring", effects.equals(java.util.List.of(2)));
         near.discard();
+        effects.clear();
+        var arrow = EntityTypes.ARROW.create(level, EntitySpawnReason.COMMAND);
+        arrow.setPos(player.getX() + 2.5, player.getEyeY(), player.getZ());
+        arrow.setDeltaMovement(-1.5, 0, 0);
+        level.addFreshEntity(arrow);
+        wear(player, "singularity", 5_000_000, Map.of("pushback", 5));
+        ArmorSystem.pushback(player);
+        check("a_deflected_arrow_shows_the_shield_not_the_ring", effects.equals(java.util.List.of(0)));
+        arrow.discard();
         effects.clear();
         wear(player, "singularity", 5_000_000, Map.of("flight", 3));
         player.getAbilities().flying = true;

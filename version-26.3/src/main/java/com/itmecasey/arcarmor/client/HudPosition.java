@@ -21,17 +21,36 @@ public final class HudPosition {
     }
 
     private static final double[][] CHOSEN = new double[Part.values().length][];
+    private static final boolean[] TURNED = new boolean[Part.values().length];
     private static boolean loaded;
+
+    /** The pieces stack downward and the shield bar lies flat until they are turned. */
+    public static boolean horizontal(Part part) {
+        load();
+        return (part == Part.SHIELD) != TURNED[part.ordinal()];
+    }
+
+    public static void turn(Part part) {
+        load();
+        TURNED[part.ordinal()] = !TURNED[part.ordinal()];
+        save();
+    }
 
     private HudPosition() {
     }
 
-    public static int width(Part part) {
-        return part == Part.PIECES ? 23 : 81;
+    public static int width(Part part, int pieces) {
+        if (part == Part.SHIELD) {
+            return horizontal(part) ? 81 : 5;
+        }
+        return horizontal(part) ? Math.max(1, pieces) * 19 - 2 : 23;
     }
 
     public static int height(Part part, int pieces) {
-        return part == Part.PIECES ? Math.max(1, pieces) * 19 - 2 : 5;
+        if (part == Part.SHIELD) {
+            return horizontal(part) ? 5 : 81;
+        }
+        return horizontal(part) ? 22 : Math.max(1, pieces) * 19 - 2;
     }
 
     /** The top left corner of a part on a screen of this size. */
@@ -41,13 +60,13 @@ public final class HudPosition {
         if (chosen == null) {
             return part == Part.PIECES ? new int[] {3, screenHeight / 2 - 38} : new int[] {screenWidth / 2 - 91, screenHeight - 59};
         }
-        return new int[] {(int) Math.round(chosen[0] * Math.max(0, screenWidth - width(part))),
+        return new int[] {(int) Math.round(chosen[0] * Math.max(0, screenWidth - width(part, pieces))),
                 (int) Math.round(chosen[1] * Math.max(0, screenHeight - height(part, pieces)))};
     }
 
     public static void move(Part part, int x, int y, int screenWidth, int screenHeight, int pieces) {
         load();
-        int roomX = Math.max(1, screenWidth - width(part));
+        int roomX = Math.max(1, screenWidth - width(part, pieces));
         int roomY = Math.max(1, screenHeight - height(part, pieces));
         CHOSEN[part.ordinal()] = new double[] {Math.clamp(x / (double) roomX, 0, 1), Math.clamp(y / (double) roomY, 0, 1)};
     }
@@ -55,6 +74,7 @@ public final class HudPosition {
     public static void reset() {
         for (int i = 0; i < CHOSEN.length; i++) {
             CHOSEN[i] = null;
+            TURNED[i] = false;
         }
         save();
     }
@@ -76,6 +96,7 @@ public final class HudPosition {
         try (Reader in = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             saved.load(in);
             for (Part part : Part.values()) {
+                TURNED[part.ordinal()] = Boolean.parseBoolean(saved.getProperty(part.name() + ".turned"));
                 String value = saved.getProperty(part.name());
                 if (value != null) {
                     String[] xy = value.split(",");
@@ -90,6 +111,9 @@ public final class HudPosition {
     public static void save() {
         Properties out = new Properties();
         for (Part part : Part.values()) {
+            if (TURNED[part.ordinal()]) {
+                out.setProperty(part.name() + ".turned", "true");
+            }
             double[] chosen = CHOSEN[part.ordinal()];
             if (chosen != null) {
                 out.setProperty(part.name(), chosen[0] + "," + chosen[1]);

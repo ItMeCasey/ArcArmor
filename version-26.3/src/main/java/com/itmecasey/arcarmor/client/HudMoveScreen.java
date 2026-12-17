@@ -17,13 +17,25 @@ public class HudMoveScreen extends CoreScreen {
     private int grabY;
 
     public HudMoveScreen() {
-        super(Component.translatable("gui.arcarmor.move_hud"), 120, 64);
+        super(Component.translatable("gui.arcarmor.move_hud"), 120, 104);
     }
 
     @Override
     protected void initWidgets() {
-        addRenderableWidget(new TextButton(panelLeft() + 8, panelTop() + 22, 104, Component.translatable("gui.arcarmor.reset"), HudPosition::reset));
-        addRenderableWidget(new TextButton(panelLeft() + 8, panelTop() + 42, 104, Component.translatable("gui.arcarmor.done"), this::onClose));
+        int y = panelTop() + 22;
+        for (Part part : Part.values()) {
+            String key = "gui.arcarmor." + (part == Part.PIECES ? "armor_" : "shield_") + (HudPosition.horizontal(part) ? "horizontal" : "vertical");
+            addRenderableWidget(new TextButton(panelLeft() + 4, y, 112, Component.translatable(key), () -> {
+                HudPosition.turn(part);
+                rebuildWidgets();
+            }));
+            y += 20;
+        }
+        addRenderableWidget(new TextButton(panelLeft() + 4, y, 112, Component.translatable("gui.arcarmor.reset"), () -> {
+            HudPosition.reset();
+            rebuildWidgets();
+        }));
+        addRenderableWidget(new TextButton(panelLeft() + 4, y + 20, 112, Component.translatable("gui.arcarmor.done"), this::onClose));
     }
 
     private int pieces() {
@@ -43,7 +55,7 @@ public class HudMoveScreen extends CoreScreen {
                 int[] at = HudPosition.at(part, width, height, pieces());
                 // the shield bar is thin, so it is grabbed a little outside its edges
                 int pad = part == Part.SHIELD ? 4 : 1;
-                if (event.x() >= at[0] - pad && event.x() < at[0] + HudPosition.width(part) + pad
+                if (event.x() >= at[0] - pad && event.x() < at[0] + HudPosition.width(part, pieces()) + pad
                         && event.y() >= at[1] - pad && event.y() < at[1] + HudPosition.height(part, pieces()) + pad) {
                     held = part;
                     grabX = (int) event.x() - at[0];
@@ -89,7 +101,7 @@ public class HudMoveScreen extends CoreScreen {
         ArmorHud.draw(graphics);
         for (Part part : Part.values()) {
             int[] at = HudPosition.at(part, width, height, pieces());
-            canvas.outline(at[0] - 2, at[1] - 2, HudPosition.width(part) + 4, HudPosition.height(part, pieces()) + 4, 0xFFFFFFFF);
+            canvas.outline(at[0] - 2, at[1] - 2, HudPosition.width(part, pieces()) + 4, HudPosition.height(part, pieces()) + 4, 0xFFFFFFFF);
         }
     }
 }

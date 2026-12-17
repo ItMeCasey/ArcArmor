@@ -17,6 +17,7 @@ public final class ArcArmorClient {
     public static void init() {
         BarelyCoreClient.screen(Menus.SETTINGS, ArmorSettingsScreen::new);
         BarelyCoreClient.configScreen("arcarmor");
+        BarelyCoreClient.tick(ArmorEffects::steady);
         // the effects are drawn in the same pass as Arc Driller's beams
         com.itmecasey.arcdriller.client.BeamRenderer.LAYERS.add(ArmorEffects::submit);
         // core-bypass: the vanilla object Barely Core's keyMapping() takes

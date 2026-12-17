@@ -9,6 +9,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -43,7 +45,16 @@ public final class ArmorEffects {
     /** Entity id to the game time a thruster message last arrived for it. */
     private static final Map<Integer, Long> THRUSTING = new HashMap<>();
 
+    /** Until this game time the camera does not flinch: the shield is taking fire. */
+    private static long steadyUntil;
+
     private ArmorEffects() {
+    }
+
+    static void steady(Minecraft minecraft) {
+        if (minecraft.player != null && minecraft.level != null && minecraft.level.getGameTime() < steadyUntil) {
+            minecraft.player.hurtTime = 0;
+        }
     }
 
     public static void add(EffectPayload payload) {
@@ -55,6 +66,10 @@ public final class ArmorEffects {
         switch (payload.kind()) {
             case EffectPayload.THRUST -> THRUSTING.put(payload.entity(), now);
             case EffectPayload.SHIELD_HIT -> {
+                var self = Minecraft.getInstance().player;
+                if (payload.size() > 0 && self != null && self.getId() == payload.entity()) {
+                    steadyUntil = now + 15;
+                }
                 // a new hit replaces the flash already on that player, so fire does not stack them
                 BURSTS.removeIf(b -> b.payload().kind() == EffectPayload.SHIELD_HIT && b.payload().entity() == payload.entity());
                 BURSTS.add(new Burst(payload, now, 10));
@@ -92,12 +107,6 @@ public final class ArmorEffects {
             }
         }
         THRUSTING.values().removeIf(last -> now - last > THRUST_TICKS || now < last);
-        for (int id : THRUSTING.keySet()) {
-            if (minecraft.level.getEntity(id) instanceof LivingEntity wearer
-                    && !(wearer == minecraft.player && minecraft.options.getCameraType().isFirstPerson())) {
-                thrusters(poseStack, collector, wearer, camera, partialTick, now);
-            }
-        }
     }
 
     /** A flat pane of shield between the wearer and whatever hit them. */
@@ -114,29 +123,28 @@ public final class ArmorEffects {
         quad(poseStack, collector, sheet, progress, color(wearer), at.add(out.scale(0.8)).add(0, 1.05, 0), right, new Vec3(0, -size / 2, 0));
     }
 
-    private static void thrusters(PoseStack poseStack, SubmitNodeCollector collector, LivingEntity wearer, Vec3 camera,
-            float partialTick, long now) {
-        float yaw = Mth.rotLerp(partialTick, wearer.yBodyRotO, wearer.yBodyRot) * Mth.DEG_TO_RAD;
-        Vec3 forward = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
-        Vec3 side = new Vec3(-forward.z, 0, forward.x);
-        Vec3 feet = wearer.getPosition(partialTick);
-        int color = color(wearer);
-        float loop = ((now + partialTick) / 16.0F) % 1.0F;
-        for (int foot = -1; foot <= 1; foot += 2) {
-            Vec3 top = feet.add(side.scale(foot * 0.15)).add(0, 0.06, 0);
-            float offset = (loop + (foot < 0 ? 0.0F : 0.375F)) % 1.0F;
-            upright(poseStack, collector, BOOTS, offset, color, top, camera, 0.55, 0.95);
-        }
-        upright(poseStack, collector, BACK, loop, color, feet.add(forward.scale(-0.42)).add(0, 1.02, 0), camera, 0.78, 0.82);
+    public static boolean thrusting(int entity) {
+        return THRUSTING.containsKey(entity);
     }
 
-    /** A picture hanging down from {@code top}, turned about the vertical to face the camera. */
-    private static void upright(PoseStack poseStack, SubmitNodeCollector collector, Sheet sheet, float progress, int color,
-            Vec3 top, Vec3 camera, double width, double height) {
-        Vec3 toward = new Vec3(camera.x - top.x, 0, camera.z - top.z);
-        toward = toward.lengthSqr() < 1.0E-6 ? new Vec3(0, 0, 1) : toward.normalize();
-        Vec3 right = new Vec3(toward.z, 0, -toward.x).scale(width / 2);
-        quad(poseStack, collector, sheet, progress, color, top.subtract(camera).add(0, -height / 2, 0), right, new Vec3(0, -height / 2, 0));
+    /** The flames under the pack and the boots, drawn in each bone's own space so they move and turn with it. */
+    static void thrusters(PoseStack poseStack, SubmitNodeCollector collector, HumanoidModel<?> model, int color, float ticks) {
+        float loop = (ticks / 16.0F) % 1.0F;
+        flame(poseStack, collector, model.body, BACK, loop, color, 11.0 / 16, 5.6 / 16, 0.62, 0.8);
+        flame(poseStack, collector, model.rightLeg, BOOTS, loop, color, 11.5 / 16, 0, 0.5, 0.9);
+        flame(poseStack, collector, model.leftLeg, BOOTS, (loop + 0.375F) % 1.0F, color, 11.5 / 16, 0, 0.5, 0.9);
+    }
+
+    /** Two crossed panes hanging from a point on a bone. Model space has y down and the back at +z. */
+    private static void flame(PoseStack poseStack, SubmitNodeCollector collector, ModelPart bone, Sheet sheet, float progress,
+            int color, double top, double back, double width, double height) {
+        poseStack.pushPose();
+        bone.translateAndRotate(poseStack);
+        Vec3 center = new Vec3(0, top + height / 2, back);
+        Vec3 down = new Vec3(0, height / 2, 0);
+        quad(poseStack, collector, sheet, progress, color, center, new Vec3(width / 2, 0, 0), down);
+        quad(poseStack, collector, sheet, progress, color, center, new Vec3(0, 0, width / 2), down);
+        poseStack.popPose();
     }
 
     private static int color(LivingEntity wearer) {

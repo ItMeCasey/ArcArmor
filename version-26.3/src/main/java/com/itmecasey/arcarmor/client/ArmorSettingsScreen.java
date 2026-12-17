@@ -16,14 +16,33 @@ import net.minecraft.world.entity.player.Inventory;
 /** Settings of the worn set: what is switched on, how far and how fast, and the arc color. */
 public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> {
     private static final int WIDTH = 176;
-    private static final int HEIGHT = 240;
+    private static final int HEIGHT = 256;
     private static final int LABEL = 8;
     private static final int ROW = 16;
     private static final List<String> SWITCHES = List.of("shield", "night_vision", "pushback", "flight", "magnet", "step_assist", "hud");
 
     /** The picker's sixteen swatches as colors; it works in swatch numbers. */
     private static final int[] COLORS = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52,
-            0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
+            0x9D9D97, Worn.DEFAULT_COLOR, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
+
+    /** Core's picker has its own cyan and a faint selection border: show ours, and ring the chosen swatch. */
+    @Override
+    public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        Canvas canvas = Canvas.of(graphics);
+        canvas.nextLayer();
+        int cyanX = picker.getX() + 13, cyanY = picker.getY() + 13;
+        canvas.fill(cyanX + 2, cyanY + 2, cyanX + 10, cyanY + 10, 0xFF000000 | Worn.DEFAULT_COLOR);
+        int chosen = swatch();
+        if (chosen >= 0) {
+            int x = picker.getX() + chosen % 8 * 13, y = picker.getY() + chosen / 8 * 13;
+            canvas.outline(x - 2, y - 2, 16, 16, 0xFF000000);
+            canvas.outline(x - 1, y - 1, 14, 14, 0xFFFFFFFF);
+            canvas.outline(x, y, 12, 12, 0xFFFFFFFF);
+        }
+    }
+
+    private ColorPicker picker;
 
     private int swatch() {
         int color = value("color", Worn.DEFAULT_COLOR);
@@ -65,7 +84,10 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
         addRenderableWidget(new ValueSlider(panelLeft() + 98, y, 70, 25, 100,
                 () -> value("flight_speed", 100), v -> send("flight_speed", v), name("flight_speed")));
         y += ROW;
-        addRenderableWidget(new ColorPicker(panelLeft() + LABEL, y + 14,
+        addRenderableWidget(new ValueSlider(panelLeft() + 98, y, 70, 1, 8,
+                () -> value("magnet_range", 8), v -> send("magnet_range", v), name("magnet_range")));
+        y += ROW;
+        picker = addRenderableWidget(new ColorPicker(panelLeft() + LABEL, y + 14,
                 this::swatch, index -> send("color", COLORS[index]), name("color")));
         addRenderableWidget(new TextButton(panelLeft() + LABEL, panelTop() + HEIGHT - 22, WIDTH - 2 * LABEL, name("move_hud"), () -> {
             minecraft.player.closeContainer();
@@ -78,7 +100,7 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
         super.drawBackground(canvas, mouseX, mouseY, partialTick);
         // the switches draw their own names
         int y = panelTop() + 23 + SWITCHES.size() * ROW;
-        for (String setting : List.of("pushback_radius", "flight_speed", "color")) {
+        for (String setting : List.of("pushback_radius", "flight_speed", "magnet_range", "color")) {
             canvas.text(name(setting), panelLeft() + LABEL, y, canvas.color(Color.TEXT));
             y += ROW;
         }

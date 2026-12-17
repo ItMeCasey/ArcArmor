@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 /** The settings of the worn set. Every change arrives as a button number and is written to each worn piece. */
 public class ArmorSettingsMenu extends AbstractContainerMenu {
     public static final List<String> SETTINGS = List.of("shield", "night_vision", "pushback", "flight", "magnet",
-            "step_assist", "hud", "pushback_radius", "flight_speed", "color");
+            "step_assist", "hud", "pushback_radius", "flight_speed", "color", "magnet_range");
     private static final int SHIFT = 24;
 
     public ArmorSettingsMenu(int id, Inventory inventory) {

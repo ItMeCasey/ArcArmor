@@ -30,6 +30,11 @@ public final class ArmorHud {
         }
         int[] at = HudPosition.at(HudPosition.Part.PIECES, graphics.guiWidth(), graphics.guiHeight(), pieces);
         int left = at[0], top = at[1];
+        var part = HudPosition.Part.PIECES;
+        boolean across = HudPosition.horizontal(part);
+        // the meters sit on the side of the icons that faces the middle of the screen
+        boolean before = across ? top + HudPosition.height(part, pieces) / 2 > graphics.guiHeight() / 2
+                : left + HudPosition.width(part, pieces) / 2 > graphics.guiWidth() / 2;
         for (ArmorPiece piece : ArmorPiece.values()) {
             ItemStack stack = Worn.stack(player, piece);
             if (stack.isEmpty()) {
@@ -38,24 +43,45 @@ public final class ArmorHud {
             int energy = ArcDrillItem.energy(stack), capacity = ArcDrillItem.capacity(stack);
             spendable += ArmorRules.spendable(energy, capacity);
             most += ArmorRules.spendable(capacity, capacity);
-            int y = top + row * 19;
-            canvas.fill(left, y, left + 23, y + 17, 0xA0101016);
-            canvas.fakeItem(stack, left + 1, y);
+            int meter = energy < capacity * ArmorRules.RESERVE ? 0xFFE8A33A : color;
+            int filled = (int) (15L * energy / Math.max(1, capacity));
+            int iconX, iconY;
+            if (across) {
+                int x = left + row * 19;
+                iconX = x;
+                iconY = before ? top + 6 : top;
+                int y = before ? top + 1 : top + 18;
+                canvas.fill(x, top, x + 17, top + 22, 0xA0101016);
+                canvas.fill(x + 1, y, x + 16, y + 3, 0xFF25272E);
+                canvas.fill(x + 1, y, x + 1 + filled, y + 3, meter);
+            } else {
+                int y = top + row * 19;
+                iconX = before ? left + 6 : left + 1;
+                iconY = y;
+                int x = before ? left + 1 : left + 19;
+                canvas.fill(left, y, left + 23, y + 17, 0xA0101016);
+                canvas.fill(x, y + 1, x + 3, y + 16, 0xFF25272E);
+                canvas.fill(x, y + 16 - filled, x + 3, y + 16, meter);
+            }
+            canvas.fakeItem(stack, iconX, iconY);
             if (energy <= 0) {
                 // a dead piece is shaded out
                 canvas.nextLayer();
-                canvas.fill(left + 1, y, left + 17, y + 16, 0x90101016);
+                canvas.fill(iconX, iconY, iconX + 16, iconY + 16, 0x90101016);
             }
-            int filled = (int) (15L * energy / Math.max(1, capacity));
-            canvas.fill(left + 19, y + 1, left + 22, y + 16, 0xFF25272E);
-            canvas.fill(left + 19, y + 16 - filled, left + 22, y + 16, energy < capacity * ArmorRules.RESERVE ? 0xFFE8A33A : color);
             row++;
         }
         if (most > 0 && (!player.isCreative() || minecraft.gui.screen() instanceof HudMoveScreen)) {
             int[] bar = HudPosition.at(HudPosition.Part.SHIELD, graphics.guiWidth(), graphics.guiHeight(), pieces);
             int x = bar[0], y = bar[1];
-            canvas.fill(x, y, x + 81, y + 5, 0xC0101016);
-            canvas.fill(x + 1, y + 1, x + 1 + (int) (79 * spendable / most), y + 4, color);
+            int length = (int) (79 * spendable / most);
+            if (HudPosition.horizontal(HudPosition.Part.SHIELD)) {
+                canvas.fill(x, y, x + 81, y + 5, 0xC0101016);
+                canvas.fill(x + 1, y + 1, x + 1 + length, y + 4, color);
+            } else {
+                canvas.fill(x, y, x + 5, y + 81, 0xC0101016);
+                canvas.fill(x + 1, y + 80 - length, x + 4, y + 80, color);
+            }
         }
     }
 }

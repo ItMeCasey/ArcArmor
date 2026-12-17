@@ -64,6 +64,9 @@ public final class Showcase {
     private static int ground;
     private static int ticks;
 
+    /** Players standing on the Last Stand square: the blow lands once, when they step on. */
+    private static final java.util.Set<java.util.UUID> ON_SQUARE = new java.util.HashSet<>();
+
     private Showcase() {
     }
 
@@ -207,7 +210,7 @@ public final class Showcase {
         // Last Stand: the red square deals a killing blow
         pad(level, LAST_STAND.getX() - 4, LAST_STAND.getZ() - 4, LAST_STAND.getX() + 4, LAST_STAND.getZ() + 4, Blocks.POLISHED_BLACKSTONE);
         pad(level, LAST_STAND.getX() - 1, LAST_STAND.getZ() - 1, LAST_STAND.getX() + 1, LAST_STAND.getZ() + 1, Blocks.REDSTONE_BLOCK);
-        label(level, "Last Stand: the red square kills you", LAST_STAND.getX() + 0.5, 4, LAST_STAND.getZ() + 0.5);
+        label(level, "Last Stand: step on the red square", LAST_STAND.getX() + 0.5, 4, LAST_STAND.getZ() + 0.5);
 
         // flight: rings to fly through
         for (int ring = 0; ring < 4; ring++) {
@@ -278,8 +281,11 @@ public final class Showcase {
         ServerLevel level = server.overworld();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             BlockPos below = player.blockPosition().below();
-            if (player.isAlive() && !player.isCreative() && level.getBlockState(below).is(Blocks.REDSTONE_BLOCK)
-                    && ticks % 60 == 0) {
+            boolean square = level.getBlockState(below).is(Blocks.REDSTONE_BLOCK);
+            if (!square && player.onGround()) {
+                ON_SQUARE.remove(player.getUUID());
+            }
+            if (square && player.isAlive() && !player.isCreative() && ON_SQUARE.add(player.getUUID())) {
                 player.hurtServer(level, level.damageSources().magic(), 10_000.0F);
             }
             if (ticks % 100 == 0) {

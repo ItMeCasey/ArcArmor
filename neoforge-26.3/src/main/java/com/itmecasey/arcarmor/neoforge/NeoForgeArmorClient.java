@@ -40,6 +40,19 @@ public final class NeoForgeArmorClient {
         }
     }
 
+    @EventBusSubscriber(modid = ArcArmor.MODID, value = Dist.CLIENT)
+    public static final class Poses {
+        /** In flight the legs hang straight; the walk cycle is for the ground. */
+        // core-bypass: Core has no entity render events
+        @SubscribeEvent
+        public static void flying(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<?, ?, ?> event) {
+            if (event.getRenderState() instanceof net.minecraft.client.renderer.entity.state.AvatarRenderState avatar
+                    && com.itmecasey.arcarmor.client.ArmorEffects.thrusting(avatar.id)) {
+                avatar.walkAnimationSpeed = 0;
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void hud(RegisterGuiLayersEvent event) {
         event.registerAboveAll(ModContent.id("armor_hud"), (graphics, delta) -> ArmorHud.draw(graphics));

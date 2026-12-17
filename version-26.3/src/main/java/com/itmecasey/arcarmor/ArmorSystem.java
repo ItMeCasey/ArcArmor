@@ -201,7 +201,7 @@ public final class ArmorSystem {
         if (level <= 0 || !Worn.on(player, "magnet") || player.isShiftKeyDown()) {
             return;
         }
-        double radius = ArmorRules.magnetRadius(level);
+        double radius = Math.min(ArmorRules.magnetRadius(level), Worn.setting(player, "magnet_range", 8));
         ItemStack legs = Worn.stack(player, ArmorPiece.LEGGINGS);
         int cost = (int) (ArmorRules.magnetFePerStack()
                 * ArmorRules.efficiency(((ArcArmorItem) legs.getItem()).level(legs, "efficiency")));
@@ -240,6 +240,7 @@ public final class ArmorSystem {
         int cost = (int) (ArmorRules.pushbackFePerMob()
                 * ArmorRules.efficiency(((ArcArmorItem) chest.getItem()).level(chest, "efficiency")));
         int pushed = 0;
+        Vec3 deflected = null;
         for (LivingEntity mob : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius),
                 e -> e instanceof Enemy && e.isAlive() && !boss(e))) {
             if (mob.distanceTo(player) > radius + mob.getBbWidth() / 2 || !Worn.spend(player, ArmorPiece.CHESTPLATE, cost)) {
@@ -256,12 +257,17 @@ public final class ArmorSystem {
                 if (motion.lengthSqr() > 0.04 && motion.dot(toward) > 0 && Worn.spend(player, ArmorPiece.CHESTPLATE, cost)) {
                     shot.setDeltaMovement(motion.scale(-0.6));
                     shot.needsSync = true;
-                    pushed++;
+                    deflected = toward.scale(-1);
                 }
             }
         }
+        if (deflected != null) {
+            // a shot turned away is a hit on the shield, not a pushback
+            EffectPayload.send(player, EffectPayload.SHIELD_HIT, deflected, 0);
+            ModSounds.play(player, "shield_hit", 0.7F);
+        }
         if (pushed == 0) {
-            return 0;
+            return deflected == null ? 0 : ArmorRules.pushbackCooldownTicks(level);
         }
         burst(player, radius);
         announce("pushback", player, "", pushed);
@@ -402,7 +408,9 @@ public final class ArmorSystem {
             Vec3 from = source.getSourcePosition();
             Vec3 toward = from == null ? Vec3.ZERO : from.subtract(player.position());
             boolean broke = shieldWasUp && shieldLeft(player) <= 0;
-            EffectPayload.send(player, broke ? EffectPayload.SHIELD_BREAK : EffectPayload.SHIELD_HIT, toward, 0);
+            // a size of 1 on a hit says it was fire, which the client takes without flinching
+            EffectPayload.send(player, broke ? EffectPayload.SHIELD_BREAK : EffectPayload.SHIELD_HIT, toward,
+                    !broke && source.is(DamageTypeTags.IS_FIRE) ? 1 : 0);
             if (broke) {
                 ModSounds.play(player, "shield_break", 0.9F);
             }

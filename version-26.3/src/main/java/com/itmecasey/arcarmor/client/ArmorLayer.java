@@ -14,6 +14,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -63,6 +64,9 @@ public class ArmorLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
             if (stack.getItem() instanceof ArcArmorItem armor) {
                 piece(poseStack, collector, light, stack, armor, color);
             }
+        }
+        if (state instanceof AvatarRenderState avatar && ArmorEffects.thrusting(avatar.id)) {
+            ArmorEffects.thrusters(poseStack, collector, getParentModel(), 0xFF000000 | color, state.ageInTicks);
         }
     }
 
