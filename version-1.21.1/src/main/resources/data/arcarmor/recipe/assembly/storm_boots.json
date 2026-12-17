@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcarmor:arc_boots"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcarmor:storm_plating"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:capacitor_bank_cell"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:cryo_coil"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcarmor:storm_boots",
+    "count": 1
+  }
+}

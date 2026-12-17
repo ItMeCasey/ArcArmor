@@ -1,0 +1,28 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_rod"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:arc_exciter"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "arcarmor:thruster_nozzle",
+    "count": 1
+  }
+}

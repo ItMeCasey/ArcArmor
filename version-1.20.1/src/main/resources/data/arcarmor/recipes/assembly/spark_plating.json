@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:copper_coil"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "arcarmor:spark_plating",
+    "count": 1
+  }
+}

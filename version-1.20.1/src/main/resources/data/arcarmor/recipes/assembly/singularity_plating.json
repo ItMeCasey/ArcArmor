@@ -1,0 +1,28 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcarmor:storm_plating"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:singularity_lens"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:nether_star"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "arcarmor:singularity_plating",
+    "count": 1
+  }
+}

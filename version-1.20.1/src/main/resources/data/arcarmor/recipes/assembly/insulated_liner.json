@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:leather"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "arcarmor:insulated_liner",
+    "count": 1
+  }
+}

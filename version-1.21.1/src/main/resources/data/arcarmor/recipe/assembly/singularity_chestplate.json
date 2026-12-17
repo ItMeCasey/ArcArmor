@@ -1,0 +1,46 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcarmor:storm_chestplate"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcarmor:singularity_plating"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:capacitor_bank_cell"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:singularity_lens"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "arcarmor:thruster_nozzle"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcarmor:singularity_chestplate",
+    "count": 1
+  }
+}

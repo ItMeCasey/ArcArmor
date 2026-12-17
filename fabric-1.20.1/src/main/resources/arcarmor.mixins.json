@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.itmecasey.arcarmor.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "EnchantmentLevelMixin",
+    "FallMixin",
+    "JumpMixin",
+    "PlayerDamageMixin"
+  ],
+  "client": [
+    "SteadyMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

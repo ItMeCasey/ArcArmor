@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcarmor:item/last_stand_upgrade"
+  }
+}

@@ -10,13 +10,17 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 // core-bypass: Core has no death event
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+// core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+// core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+// core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+// core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import team.reborn.energy.api.EnergyStorage;
 
 /** Fabric entry point: what has no Barely Core counterpart, which is Last Stand and the armor's energy. Damage is a mixin. */

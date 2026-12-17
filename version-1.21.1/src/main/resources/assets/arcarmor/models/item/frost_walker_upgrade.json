@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "arcarmor:item/frost_walker_upgrade"
+  }
+}

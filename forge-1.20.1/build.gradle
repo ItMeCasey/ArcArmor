@@ -1,0 +1,130 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+base.archivesName = "${mod_id}-forge-mc${minecraft_version}"
+version = mod_version
+group = mod_group
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+sourceSets {
+    main {
+        java.srcDir '../common/src/main/java'
+        java.srcDir '../version-1.20.1/src/main/java'
+        resources.srcDir '../version-1.20.1/src/main/resources'
+    }
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+}
+
+apply from: '../version-1.20.1/common-java17.gradle'
+
+// Dev runs find the mod in one directory, so keep resources next to the compiled classes.
+sourceSets.main.output.resourcesDir = sourceSets.main.java.destinationDirectory.get().asFile
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'eventbus.api.strictRuntimeChecks', 'true'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {
+            if (project.hasProperty('devTools')) {
+                args '--width', '1600', '--height', '900'
+            }
+        }
+        server {
+            args '--nogui'
+        }
+        // Headless self test on the game test server: gradlew runGameTestServer -PdevTools
+        gameTestServer {
+            property 'arcarmor.selftest', 'true'
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { name = 'Forge'; url = 'https://maven.minecraftforge.net' }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Fills in mods.toml and pack.mcmeta from gradle.properties. Forge jars need the pack.mcmeta.
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version: minecraft_version, forge_version: forge_version,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// The dev checks live in src/dev and only build with -PdevTools, so release jars never contain them. Forge's self test
+// also needs a game test to hold the test server open, and that test's empty structure.
+if (project.hasProperty('devTools')) {
+    sourceSets.main.java.srcDir '../version-1.20.1/src/dev/java'
+    sourceSets.main.java.srcDir 'src/dev/java'
+    sourceSets.main.resources.srcDir 'src/dev/resources'
+}
+
+// --- Barely Core (screens, widgets, registration, packets) and Arc Driller, which this is an addon to. Both required. They come
+// from the private Maven (IMC_MAVEN_USER and IMC_MAVEN_PASSWORD, or imcMavenUser and imcMavenPassword). ---
+def imcUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+def imcPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+repositories {
+    if (imcUser && imcPass) {
+        maven {
+            name = 'ItMeCasey Maven'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = imcUser; password = imcPass }
+            content { includeGroup 'com.itmecasey' }
+        }
+    }
+}
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+dependencies {
+    implementation fg.deobf('com.itmecasey:barelycore:1.20.1-forge-2026.12.8')
+    implementation fg.deobf('com.itmecasey:arcdriller:1.20.1-forge-2026.12.10')
+    if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
+}
+
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

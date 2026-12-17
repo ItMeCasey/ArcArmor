@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcarmor:spark_plating"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "arcarmor:insulated_liner"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcarmor:shield_emitter"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcarmor:servo_joint"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:capacitor_bank_cell"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcarmor:spark_chestplate",
+    "count": 1
+  }
+}

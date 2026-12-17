@@ -15,7 +15,9 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
+// core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.minecraftforge.common.util.LazyOptional;
+// core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.minecraftforge.energy.IEnergyStorage;
 // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.minecraftforge.event.AttachCapabilitiesEvent;
@@ -61,9 +63,11 @@ public final class ForgeArcArmor {
 
     private static void attach(AttachCapabilitiesEvent.ItemStacks event) {
         if (event.getObject() instanceof ItemStack stack && stack.getItem() instanceof ArcArmorItem armor) {
+            // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
             LazyOptional<IEnergyStorage> value = LazyOptional.of(() -> energy(stack, armor));
             event.addCapability(net.minecraft.resources.Identifier.fromNamespaceAndPath(ArcArmor.MODID, "energy"), new ICapabilityProvider() {
                 @Override
+                // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
                 public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
                     return ForgeCapabilities.ENERGY.orEmpty(capability, value);
                 }
@@ -71,7 +75,9 @@ public final class ForgeArcArmor {
         }
     }
 
+    // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
     private static IEnergyStorage energy(ItemStack stack, ArcArmorItem armor) {
+        // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
         return new IEnergyStorage() {
             @Override
             public int receiveEnergy(int amount, boolean simulate) {

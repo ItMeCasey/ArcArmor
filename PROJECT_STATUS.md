@@ -54,4 +54,6 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] Wiki live (w:1)
 - [x] Showcase world for trying every feature, scripts/showcase.sh (w:1)
 - [x] Casey plays the NeoForge 26.3 build (w:2)
+- [x] Ports: all 17 builds (NeoForge, Forge and Fabric on 26.4, 26.3, 26.2, 26.1.2 and 1.21.1; Forge and Fabric on 1.20.1), checked in game locally (w:5)
+- [ ] Arc Driller 2026.12.12 released (addon support on every version), then CI green on all 17 (w:2)
 - [ ] First CurseForge beta (w:2)

@@ -10,7 +10,12 @@
     "requires": [
       "barely-core",
       "arc-driller"
-    ]
+    ],
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
   },
   "selftest": {
     "task": "runGameTestServer",
@@ -18,6 +23,12 @@
       "-PdevTools"
     ],
     "modules": {
+      "fabric-1.20.1": {
+        "task": "runSelfTest"
+      },
+      "fabric-1.21.1": {
+        "task": "runSelfTest"
+      },
       "fabric-26.1.2": {
         "task": "runSelfTest"
       },
@@ -28,6 +39,9 @@
         "task": "runSelfTest"
       },
       "fabric-26.4": {
+        "task": "runSelfTest"
+      },
+      "neoforge-1.21.1": {
         "task": "runSelfTest"
       }
     }
