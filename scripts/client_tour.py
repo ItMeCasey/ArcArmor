@@ -36,7 +36,9 @@ setting = f"ARCARMOR_SHOTS={VIEWER or 1}"
 # a second argument adds mods to the run, e.g. "ui smwti"
 MODS = sys.argv[2] if len(sys.argv) > 2 else (VIEWER if VIEWER in ("bei", "jei", "rei") else "")
 mods = f" -PdevMods={MODS}" if MODS else ""
-command = f'cd /d "{FOLDER}" && set "{setting}"&& {GRADLE} runClient -PdevTools{mods} --no-daemon'
+# extra Gradle arguments, e.g. a locally built Arc Driller: ARCARMOR_GRADLE_ARGS=-PdrillerJar=<path>
+extra = " " + os.environ["ARCARMOR_GRADLE_ARGS"] if os.environ.get("ARCARMOR_GRADLE_ARGS") else ""
+command = f'cd /d "{FOLDER}" && set "{setting}"&& {GRADLE} runClient -PdevTools{mods}{extra} --no-daemon'
 if LOG.exists():
     LOG.unlink()
 launcher("-Run", "-RunDir", str(FOLDER / "run"), "-Command", command)

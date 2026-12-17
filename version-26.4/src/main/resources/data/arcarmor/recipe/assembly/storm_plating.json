@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": "arcarmor:arc_plating",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "ingredient": "arcdriller:cryo_coil",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcarmor:storm_plating",
+    "count": 1
+  }
+}

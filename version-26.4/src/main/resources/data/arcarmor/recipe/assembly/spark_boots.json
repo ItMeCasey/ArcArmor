@@ -1,0 +1,26 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": "arcarmor:spark_plating",
+      "count": 1
+    },
+    {
+      "ingredient": "arcarmor:insulated_liner",
+      "count": 1
+    },
+    {
+      "ingredient": "arcarmor:servo_joint",
+      "count": 2
+    },
+    {
+      "ingredient": "arcdriller:capacitor_bank_cell",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcarmor:spark_boots",
+    "count": 1
+  }
+}

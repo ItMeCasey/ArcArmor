@@ -26,6 +26,9 @@
       },
       "fabric-26.3": {
         "task": "runSelfTest"
+      },
+      "fabric-26.4": {
+        "task": "runSelfTest"
       }
     }
   }
