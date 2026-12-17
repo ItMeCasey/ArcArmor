@@ -45,9 +45,11 @@ public final class SelfTest {
         });
         int[] ticks = {0};
         BarelyCoreEvents.serverTick(server -> {
-            if (++ticks[0] != 100) {
+            // as soon as mobs can be found: a game test server stops by itself once its own test is over
+            if (ticks[0] < 0 || ++ticks[0] < 2 || !server.overworld().isPositionEntityTicking(server.overworld().getSharedSpawnPos())) {
                 return;
             }
+            ticks[0] = Integer.MIN_VALUE;
             try {
                 run(server);
             } catch (RuntimeException ex) {

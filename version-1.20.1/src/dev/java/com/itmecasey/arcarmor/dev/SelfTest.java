@@ -62,7 +62,7 @@ public final class SelfTest {
         });
         int[] ticks = {0};
         BarelyCoreEvents.serverTick(server -> {
-            if (result >= 0 || ++ticks[0] < 100
+            if (result >= 0 || ++ticks[0] < 2
                     || !server.overworld().areEntitiesLoaded(ChunkPos.asLong(server.overworld().getSharedSpawnPos()))) {
                 return;
             }
