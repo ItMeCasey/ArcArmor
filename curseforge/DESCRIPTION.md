@@ -1,5 +1,7 @@
 ![Arc Armor](https://raw.githubusercontent.com/ItMeCasey/ArcArmor/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/vvZw5aB37R)
+
 **Powered armor for Arc Driller: an energy shield that takes the hits, enchantments and abilities as chips, and creative flight at the top.**
 
 Build a Spark set on the Assembly Table, charge it, and work your way up to Singularity. Each tier has its own 3D model, fitted chips show up on the armor, and the arcs glow in whatever color you pick.
