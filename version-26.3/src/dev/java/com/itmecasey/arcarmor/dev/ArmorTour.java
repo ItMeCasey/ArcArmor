@@ -75,6 +75,7 @@ public final class ArmorTour {
                 switch (System.getenv("ARCARMOR_SHOTS")) {
                     case "fps" -> fps();
                     case "bei" -> viewer();
+                    case "f6" -> key();
                     default -> plan();
                 }
             }
@@ -215,6 +216,18 @@ public final class ArmorTour {
         });
         shot(80, "bei");
         then(40, () -> {
+            LOGGER.info("ARCARMOR-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
+    /** Presses F6 with armor on and reports the screen that opened. */
+    private static void key() {
+        then(20, () -> server("item replace entity @p armor.chest with " + piece(ArmorTier.STORM, ArmorPiece.CHESTPLATE, false)));
+        then(60, () -> net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.f6")));
+        then(60, () -> {
+            var screen = Minecraft.getInstance().gui.screen();
+            LOGGER.info("ARCARMOR-KEY F6 opened {}", screen == null ? "nothing" : screen.getClass().getSimpleName());
             LOGGER.info("ARCARMOR-SHOTS done");
             Minecraft.getInstance().stop();
         });
