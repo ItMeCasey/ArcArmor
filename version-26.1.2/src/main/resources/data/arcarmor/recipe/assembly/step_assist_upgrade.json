@@ -1,0 +1,26 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": "arcdriller:control_board",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 4
+    },
+    {
+      "ingredient": "arcdriller:cryo_coil",
+      "count": 1
+    },
+    {
+      "ingredient": "arcarmor:servo_joint",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcarmor:step_assist_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": "arcarmor:spark_plating",
+      "count": 1
+    },
+    {
+      "ingredient": "arcarmor:insulated_liner",
+      "count": 1
+    },
+    {
+      "ingredient": "arcarmor:visor_glass",
+      "count": 1
+    },
+    {
+      "ingredient": "arcdriller:capacitor_bank_cell",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcarmor:spark_helmet",
+    "count": 1
+  }
+}

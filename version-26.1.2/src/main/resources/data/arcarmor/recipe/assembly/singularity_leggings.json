@@ -1,0 +1,30 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "assembly",
+  "ingredients": [
+    {
+      "ingredient": "arcarmor:storm_leggings",
+      "count": 1
+    },
+    {
+      "ingredient": "arcarmor:singularity_plating",
+      "count": 6
+    },
+    {
+      "ingredient": "arcdriller:capacitor_bank_cell",
+      "count": 6
+    },
+    {
+      "ingredient": "arcdriller:control_board",
+      "count": 4
+    },
+    {
+      "ingredient": "arcdriller:singularity_lens",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcarmor:singularity_leggings",
+    "count": 1
+  }
+}

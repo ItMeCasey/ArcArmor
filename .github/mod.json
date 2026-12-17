@@ -18,6 +18,12 @@
       "-PdevTools"
     ],
     "modules": {
+      "fabric-26.1.2": {
+        "task": "runSelfTest"
+      },
+      "fabric-26.2": {
+        "task": "runSelfTest"
+      },
       "fabric-26.3": {
         "task": "runSelfTest"
       }
