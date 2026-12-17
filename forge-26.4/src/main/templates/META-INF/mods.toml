@@ -35,7 +35,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "arcdriller"
 mandatory = true
-versionRange = "[2026.12.12,)"
+versionRange = "[2026.12.13,)"
 ordering = "AFTER"
 side = "BOTH"
 

@@ -109,7 +109,7 @@ repositories {
 dependencies {
     modImplementation 'com.itmecasey:barelycore:1.20.1-fabric-2026.12.8'
     include 'com.itmecasey:barelycore:1.20.1-fabric-2026.12.8'
-    modImplementation 'com.itmecasey:arcdriller:1.20.1-fabric-2026.12.10'
+    modImplementation 'com.itmecasey:arcdriller:1.20.1-fabric-2026.12.13'
 }
 
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

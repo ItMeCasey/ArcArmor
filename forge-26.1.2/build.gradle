@@ -117,6 +117,6 @@ configurations {
 }
 dependencies {
     implementation 'com.itmecasey:barelycore:26.1.2-forge-2026.12.8'
-    implementation 'com.itmecasey:arcdriller:26.1.2-forge-2026.12.10'
+    implementation 'com.itmecasey:arcdriller:26.1.2-forge-2026.12.13'
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
