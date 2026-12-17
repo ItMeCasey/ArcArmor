@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Armor builds on NeoForge 26.3 with all 16 pieces rendering in 3D, chips, shield, abilities, HUD and settings; effects, config and sound events are in; Casey's playtest, CI and the first beta remain.
+Summary: Arc Armor 2026.12.3 is released as a beta on all 17 builds, waiting for CurseForge moderation.
 Spend: ElevenLabs sound effects, 24 credits
 
 ## Foundation
@@ -9,7 +9,7 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] NeoForge 26.3 module builds on Barely Core with unit tests and a self test (w:2)
 - [x] Local repository, license and readme (w:1)
 - [x] GitHub repository (w:1)
-- [~] CI and release workflows: build CI green on all 17, release workflow not run yet (w:2)
+- [x] CI and release workflows (w:2)
 
 ## Armor core
 - [x] Arc Driller support for worn chip slots (its existing ArcTool API was enough) (w:1)
@@ -56,4 +56,4 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] Casey plays the NeoForge 26.3 build (w:2)
 - [x] Ports: all 17 builds (NeoForge, Forge and Fabric on 26.4, 26.3, 26.2, 26.1.2 and 1.21.1; Forge and Fabric on 1.20.1), checked in game locally (w:5)
 - [x] Arc Driller 2026.12.13 released (addon support on every version) and CI green on all 17 (w:2)
-- [ ] First CurseForge beta (w:2)
+- [x] First CurseForge beta, 2026.12.3 on all 17 builds (w:2)
