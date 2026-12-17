@@ -8,7 +8,7 @@ final class ArmorConfig {
     }
 
     static void register() {
-        var config = BarelyCoreConfigs.builder(ArcArmor.MODID, BarelyCoreConfigs.Side.SYNCED, ArcArmor.MODID);
+        var config = BarelyCoreConfigs.builder(ArcArmor.MODID, BarelyCoreConfigs.Side.SYNCED, ArcArmor.MODID + ".toml");
         for (ArmorTier tier : ArmorTier.values()) {
             config.push(tier.key());
             define(config, tier.key(), "absorption", tier.setAbsorption(), 0, 100);

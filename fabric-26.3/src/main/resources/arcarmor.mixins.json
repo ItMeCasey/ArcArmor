@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.itmecasey.arcarmor.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerDamageMixin"
+  ],
+  "client": [
+    "FlightPoseMixin",
+    "SteadyMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

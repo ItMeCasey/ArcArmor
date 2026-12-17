@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "arcarmor",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "icon": "arcarmor_logo.png",
+  "contact": {"homepage": "https://itmecasey.com/wiki/arcarmor/", "sources": "https://github.com/ItMeCasey/ArcArmor"},
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.arcarmor.fabric.FabricArcArmor"],
+    "client": ["com.itmecasey.arcarmor.fabric.FabricArcArmorClient"]
+  },
+  "mixins": ["arcarmor.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "barelycore": ">=2026.12.8",
+    "arcdriller": ">=2026.12.11"
+  },
+  "suggests": {
+    "modjs": ">=2026.12.12"
+  }
+}
