@@ -52,7 +52,7 @@ def choose(sound, take):
         out.parent.mkdir(exist_ok=True)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(TAKES / take), "-ac", "1", "-ar", "44100",
                         "-af", "silenceremove=start_periods=1:start_threshold=-45dB", "-c:a", "libvorbis", "-q:a", "4", str(out)], check=True)
-        data[sound]["sounds"] = [{"name": f"arcarmor:{sound}", "volume": 0.6}]
+        data[sound]["sounds"] = [{"name": f"arcarmor:{sound}", "volume": 1.0 if sound == "last_stand" else 0.6}]
     index.write_text(json.dumps(data, indent=2))
     CHOICES.write_text(json.dumps({**choices(), sound: take}, indent=2))
 

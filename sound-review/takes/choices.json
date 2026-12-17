@@ -1,0 +1,14 @@
+{
+  "shield_hit": "shield_hit__2.ogg",
+  "shield_break": "shield_break__1.ogg",
+  "pushback": "pushback__2.ogg",
+  "flight_start": "flight_start__1.ogg",
+  "flight_loop": "flight_loop__2.ogg",
+  "flight_stop": "flight_stop__2.ogg",
+  "low_power": "low_power__2.ogg",
+  "equip_spark": "equip_spark__1.ogg",
+  "equip_arc": "equip_arc__2.ogg",
+  "equip_storm": "equip_storm__1.ogg",
+  "equip_singularity": "equip_singularity__0.ogg",
+  "thorns_zap": "thorns_zap__1.ogg"
+}

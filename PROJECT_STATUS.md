@@ -2,7 +2,7 @@
 <!-- status-format: 1 -->
 Updated: 2026-12-16
 Summary: Arc Armor builds on NeoForge 26.3 with all 16 pieces rendering in 3D, chips, shield, abilities, HUD and settings; effects, config and sound events are in; Casey's sound picks and playtest, CI and the first beta remain.
-Spend: none
+Spend: ElevenLabs sound effects, 24 credits
 
 ## Foundation
 - [x] Design plan and decisions written (w:1)
@@ -36,7 +36,7 @@ Spend: none
 - [x] Tintable glow and arc color picker (w:4)
 - [x] Shield, thruster and pushback effects from the sprite sheets (w:4)
 - [x] Settings screen and HUD (w:4)
-- [~] Sound effects: events wired with Arc Effects sounds as defaults, waiting for Casey's picks (w:2)
+- [~] Sound effects: events wired with Arc Effects sounds as defaults, 12 picked by Casey, Last Stand waiting on new takes (w:2)
 
 ## Compatibility and tooling
 - [~] BEI, JEI, REI and EMI where a 26.3 build exists: all 44 recipes checked in BEI, JEI and REI not opened yet (w:3)
