@@ -1,0 +1,73 @@
+folder: ArcArmor
+name: Arc Armor
+discord: https://discord.gg/vvZw5aB37R
+wiki: https://itmecasey.com/wiki/arcarmor/
+summary: Powered armor with an energy shield, upgrade chips and creative flight.
+intro: Build a Spark set, charge it and work your way up to Singularity. Each tier has its own 3D model, fitted chips show up on the
+  armor, and the arcs glow in whatever color you pick.
+sections:
+- header: features
+  title: Features
+  text: '- **Energy shield:** part of every hit is paid for in power before it reaches your health.
+
+    - **22 chips** for enchantments and abilities.
+
+    - **Pushback:** hostile mobs that get too close are thrown back by a ring of lightning.
+
+    - **Creative flight** in the Singularity chestplate.
+
+    - **Last Stand:** a killing blow leaves you standing, at the cost of a lot of energy.'
+- header: how
+  title: How it works
+  text: '1. Build a Spark piece on Arc Driller''s Assembly Table.
+
+    2. Charge it in the Charging Station, or carry Battery Packs.
+
+    3. Fit chips on the Upgrade tab.
+
+    4. Assemble the next tier from the piece you have.'
+- header: tiers
+  title: Tiers
+  text: '| Tier | Full set absorbs | Highest chip level | New at this tier |
+
+    |---|---|---|---|
+
+    | I Spark | 40% | II | The shield and the basic chips |
+
+    | II Arc | 60% | III | Stronger armor |
+
+    | III Storm | 80% | IV | Pushback, Last Stand, lightning immunity |
+
+    | IV Singularity | 90% | V | Creative flight |'
+- header: chips
+  title: Chips
+  text: '| Piece | Chips |
+
+    |---|---|
+
+    | Any | Protection, Fire, Blast and Projectile Protection, Capacity, Efficiency |
+
+    | Helmet | Respiration, Aqua Affinity, Night Vision |
+
+    | Chestplate | Thorns, Pushback, Last Stand, Flight |
+
+    | Leggings | Swift Sneak, Speed, Step Assist, Magnet |
+
+    | Boots | Feather Falling, Depth Strider, Frost Walker, Soul Speed, Jump |'
+- header: compat
+  title: Compatibility
+  text: '- Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller) and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core)
+
+    - ModJS scripting'
+faq:
+- - Do I lose my chips when I upgrade?
+  - No. They drop out, ready to fit again.
+- - Does pushback hit pets or villagers?
+  - No. Only hostile mobs, and not bosses.
+- - Can I use it in my modpack?
+  - Yes.
+series: Arc
+related:
+- ArcDriller
+- ArcRifle
+- ArcTools
