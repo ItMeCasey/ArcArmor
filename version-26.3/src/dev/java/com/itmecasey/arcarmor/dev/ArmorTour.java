@@ -76,6 +76,7 @@ public final class ArmorTour {
                     case "fps" -> fps();
                     case "bei" -> viewer();
                     case "f6" -> key();
+                    case "ui" -> ui();
                     default -> plan();
                 }
             }
@@ -233,6 +234,63 @@ public final class ArmorTour {
         });
     }
 
+    private static net.minecraft.client.gui.components.AbstractWidget widget(Class<?> type, int nth) {
+        var screen = Minecraft.getInstance().gui.screen();
+        for (var child : screen.children()) {
+            if (type.isInstance(child) && nth-- == 0) {
+                return (net.minecraft.client.gui.components.AbstractWidget) child;
+            }
+        }
+        throw new IllegalStateException("no " + type.getSimpleName() + " on " + screen);
+    }
+
+    private static int setting(String name) {
+        return com.itmecasey.arcarmor.Worn.setting(Minecraft.getInstance().player, name, -1);
+    }
+
+    private static void result(String name, boolean ok, Object detail) {
+        LOGGER.info("ARCARMOR-UI {} {} ({})", ok ? "PASS" : "FAIL", name, detail);
+    }
+
+    /** Uses the settings screen like a player: drags a slider, picks a color, opens the HUD mover and drags the HUD. */
+    private static void ui() {
+        then(20, () -> {
+            com.itmecasey.arcarmor.client.HudPosition.reset();
+            server("item replace entity @p armor.chest with " + piece(ArmorTier.STORM, ArmorPiece.CHESTPLATE, false));
+        });
+        then(60, () -> net.minecraft.client.KeyMapping.click(com.mojang.blaze3d.platform.InputConstants.getKey("key.keyboard.f6")));
+        then(40, () -> {
+            var slider = widget(com.itmecasey.barelycore.api.client.widget.ValueSlider.class, 0);
+            drag(Minecraft.getInstance().gui.screen(), slider.getX() + 38, slider.getY() + 6, slider.getX() + 5, slider.getY() + 6);
+        });
+        then(30, () -> result("slider", setting("pushback_radius") == 1, setting("pushback_radius")));
+        then(5, () -> {
+            var picker = widget(com.itmecasey.barelycore.api.client.widget.ColorPicker.class, 0);
+            drag(Minecraft.getInstance().gui.screen(), picker.getX() + 2 * 13 + 6, picker.getY() + 6, picker.getX() + 2 * 13 + 6, picker.getY() + 6);
+        });
+        then(30, () -> result("color", setting("color") == 0xC74EBD, Integer.toHexString(setting("color"))));
+        then(5, () -> {
+            var button = widget(com.itmecasey.barelycore.api.client.widget.TextButton.class, 0);
+            drag(Minecraft.getInstance().gui.screen(), button.getX() + 20, button.getY() + 6, button.getX() + 20, button.getY() + 6);
+        });
+        then(30, () -> {
+            var screen = Minecraft.getInstance().gui.screen();
+            boolean open = screen instanceof com.itmecasey.arcarmor.client.HudMoveScreen;
+            result("hud_screen_opens", open, screen);
+            if (open) {
+                int[] at = com.itmecasey.arcarmor.client.HudPosition.at(com.itmecasey.arcarmor.client.HudPosition.Part.PIECES, screen.width, screen.height, 1);
+                drag(screen, at[0] + 8, at[1] + 8, screen.width - 40, 40);
+                int[] after = com.itmecasey.arcarmor.client.HudPosition.at(com.itmecasey.arcarmor.client.HudPosition.Part.PIECES, screen.width, screen.height, 1);
+                result("hud_moves", after[0] > screen.width / 2, at[0] + "," + at[1] + " -> " + after[0] + "," + after[1]);
+            }
+        });
+        then(20, () -> {
+            com.itmecasey.arcarmor.client.HudPosition.reset();
+            LOGGER.info("ARCARMOR-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
         then(1, () -> {
             server("time set noon", "weather clear", "kill @e[type=!player]", "clear @p");
@@ -378,7 +436,7 @@ public final class ArmorTour {
     }
 
     private static void drag(net.minecraft.client.gui.screens.Screen screen, double fromX, double fromY, double toX, double toY) {
-        var info = new net.minecraft.client.input.MouseButtonInfo(0, 0);
+        var info = new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0);
         screen.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(fromX, fromY, info), false);
         screen.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(toX, toY, info), toX - fromX, toY - fromY);
         screen.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(toX, toY, info));

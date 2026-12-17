@@ -49,6 +49,9 @@ public class ArmorSettingsMenu extends AbstractContainerMenu {
                 stack.set(ModContent.SETTINGS, Map.copyOf(next));
             }
         }
+        // only the open menu is synced each tick, and the armor is in the inventory menu: without this the screen never
+        // sees what it just changed
+        player.inventoryMenu.broadcastChanges();
         return true;
     }
 

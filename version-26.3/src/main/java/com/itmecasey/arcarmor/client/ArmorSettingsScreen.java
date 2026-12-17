@@ -21,6 +21,20 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
     private static final int ROW = 16;
     private static final List<String> SWITCHES = List.of("shield", "night_vision", "pushback", "flight", "magnet", "step_assist", "hud");
 
+    /** The picker's sixteen swatches as colors; it works in swatch numbers. */
+    private static final int[] COLORS = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52,
+            0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
+
+    private int swatch() {
+        int color = value("color", Worn.DEFAULT_COLOR);
+        for (int i = 0; i < COLORS.length; i++) {
+            if (COLORS[i] == color) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     public ArmorSettingsScreen(ArmorSettingsMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, WIDTH, HEIGHT);
     }
@@ -52,7 +66,7 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
                 () -> value("flight_speed", 100), v -> send("flight_speed", v), name("flight_speed")));
         y += ROW;
         addRenderableWidget(new ColorPicker(panelLeft() + LABEL, y + 14,
-                () -> 0xFF000000 | value("color", Worn.DEFAULT_COLOR), v -> send("color", v & 0xFFFFFF), name("color")));
+                this::swatch, index -> send("color", COLORS[index]), name("color")));
         addRenderableWidget(new TextButton(panelLeft() + LABEL, panelTop() + HEIGHT - 22, WIDTH - 2 * LABEL, name("move_hud"), () -> {
             minecraft.player.closeContainer();
             minecraft.gui.setScreen(new HudMoveScreen());

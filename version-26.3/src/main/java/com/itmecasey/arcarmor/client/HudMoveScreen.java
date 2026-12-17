@@ -38,7 +38,7 @@ public class HudMoveScreen extends CoreScreen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) {
             for (Part part : Part.values()) {
                 int[] at = HudPosition.at(part, width, height, pieces());
                 // the shield bar is thin, so it is grabbed a little outside its edges

@@ -56,7 +56,7 @@ finally:
     launcher("-Kill")
 text = LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
 for line in text.splitlines():
-    if any(key in line for key in ("ARCARMOR-SHOTS done", "ARCARMOR-VIEWER-RESULT", "ARCARMOR-FPS", "ARCARMOR-KEY", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
+    if any(key in line for key in ("ARCARMOR-SHOTS done", "ARCARMOR-VIEWER-RESULT", "ARCARMOR-FPS", "ARCARMOR-KEY", "ARCARMOR-UI", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
         print(line[:220])
 print("frames:", len(list((FOLDER / "run" / "screenshots").glob("arcarmor_*.png"))), "exit", result)
 sys.exit(result)
