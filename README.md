@@ -8,7 +8,7 @@ Requires Arc Driller and [Barely Core](https://www.curseforge.com/minecraft/mc-m
 Layout: `common/` (plain Java), `version-26.3/` (Minecraft code), `neoforge-26.3/` (the loader entry and build). Design is in
 [PLAN.md](PLAN.md), art prompts in [art/PROMPTS.md](art/PROMPTS.md), progress in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-In `neoforge-26.3` (Java 25), with Arc Driller's jar in `libs/`:
+In `neoforge-26.3` (Java 25). Barely Core and Arc Driller come from the private Maven (`IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD`):
 
     ./gradlew build
     ./gradlew test runGameTestServer -PdevTools

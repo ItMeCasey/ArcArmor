@@ -19,3 +19,6 @@ __pycache__/
 
 # Generated source art, large; kept local
 art/source/
+
+# old local dependency jars
+*/libs/
