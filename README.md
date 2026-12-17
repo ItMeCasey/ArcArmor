@@ -1,5 +1,7 @@
 # Arc Armor
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/vvZw5aB37R)
+
 An addon for [Arc Driller](https://github.com/ItMeCasey/ArcDriller). Powered armor in four tiers, with an energy shield that
 absorbs damage, enchantments as chips, pushback and creative flight.
 
