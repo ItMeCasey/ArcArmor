@@ -46,6 +46,7 @@ public final class ArmorSystem {
         boolean flightGranted;
         boolean slowFall;
         int flyingTicks;
+        long lastFire = -1000;
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -408,14 +409,23 @@ public final class ArmorSystem {
             Vec3 from = source.getSourcePosition();
             Vec3 toward = from == null ? Vec3.ZERO : from.subtract(player.position());
             boolean broke = shieldWasUp && shieldLeft(player) <= 0;
-            // a size of 1 on a hit says it was fire, which the client takes without flinching
-            EffectPayload.send(player, broke ? EffectPayload.SHIELD_BREAK : EffectPayload.SHIELD_HIT, toward,
-                    !broke && source.is(DamageTypeTags.IS_FIRE) ? 1 : 0);
+            // fire comes in every few ticks: the shield shows it once, and again only after a break from it
+            boolean show = true;
+            if (source.is(DamageTypeTags.IS_FIRE)) {
+                State state = STATES.computeIfAbsent(player.getUUID(), id -> new State());
+                long now = player.level().getGameTime();
+                show = now - state.lastFire > 40;
+                state.lastFire = now;
+                EffectPayload.send(player, EffectPayload.STEADY, Vec3.ZERO, 0);
+            }
+            if (broke || show) {
+                EffectPayload.send(player, broke ? EffectPayload.SHIELD_BREAK : EffectPayload.SHIELD_HIT, toward, 0);
+            }
             if (broke) {
                 ModSounds.play(player, "shield_break", 0.9F);
             }
             announce("absorbed", player, source.getMsgId(), absorbed);
-            if (!broke) {
+            if (!broke && show) {
                 ModSounds.play(player, "shield_hit", 0.7F);
             }
         }

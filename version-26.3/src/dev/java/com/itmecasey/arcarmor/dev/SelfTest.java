@@ -365,6 +365,13 @@ public final class SelfTest {
         check("pushback_draws_its_ring", effects.equals(java.util.List.of(2)));
         near.discard();
         effects.clear();
+        wear(player, "singularity", 5_000_000, Map.of());
+        for (int i = 0; i < 4; i++) {
+            ArmorSystem.damage(player, level.damageSources().inFire(), 1.0F);
+        }
+        check("fire_shows_the_shield_once", java.util.Collections.frequency(effects, 0) == 1);
+        check("every_fire_hit_steadies_the_camera", java.util.Collections.frequency(effects, 4) == 4);
+        effects.clear();
         var arrow = EntityTypes.ARROW.create(level, EntitySpawnReason.COMMAND);
         arrow.setPos(player.getX() + 2.5, player.getEyeY(), player.getZ());
         arrow.setDeltaMovement(-1.5, 0, 0);

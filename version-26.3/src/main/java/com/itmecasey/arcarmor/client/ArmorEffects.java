@@ -1,6 +1,11 @@
 package com.itmecasey.arcarmor.client;
 
+import com.itmecasey.arcarmor.ArmorTier;
 import com.itmecasey.arcarmor.Worn;
+import com.itmecasey.arcarmor.item.ArcArmorItem;
+import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import com.itmecasey.arcarmor.net.EffectPayload;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -36,7 +41,6 @@ public final class ArmorEffects {
     private static final Sheet BREAK = Sheet.of("shield_break", 6);
     private static final Sheet RING = Sheet.of("pushback_ring", 10);
     private static final Sheet BOOTS = Sheet.of("thruster_boots", 8);
-    private static final Sheet BACK = Sheet.of("thruster_back", 8);
 
     private record Burst(EffectPayload payload, long start, int ticks) {
     }
@@ -51,7 +55,7 @@ public final class ArmorEffects {
     private ArmorEffects() {
     }
 
-    static void steady(Minecraft minecraft) {
+    public static void steady(Minecraft minecraft) {
         if (minecraft.player != null && minecraft.level != null && minecraft.level.getGameTime() < steadyUntil) {
             minecraft.player.hurtTime = 0;
         }
@@ -64,12 +68,14 @@ public final class ArmorEffects {
         }
         long now = level.getGameTime();
         switch (payload.kind()) {
+            case EffectPayload.STEADY -> {
+                var self = Minecraft.getInstance().player;
+                if (self != null && self.getId() == payload.entity()) {
+                    steadyUntil = now + 20;
+                }
+            }
             case EffectPayload.THRUST -> THRUSTING.put(payload.entity(), now);
             case EffectPayload.SHIELD_HIT -> {
-                var self = Minecraft.getInstance().player;
-                if (payload.size() > 0 && self != null && self.getId() == payload.entity()) {
-                    steadyUntil = now + 15;
-                }
                 // a new hit replaces the flash already on that player, so fire does not stack them
                 BURSTS.removeIf(b -> b.payload().kind() == EffectPayload.SHIELD_HIT && b.payload().entity() == payload.entity());
                 BURSTS.add(new Burst(payload, now, 10));
@@ -127,23 +133,64 @@ public final class ArmorEffects {
         return THRUSTING.containsKey(entity);
     }
 
-    /** The flames under the pack and the boots, drawn in each bone's own space so they move and turn with it. */
-    static void thrusters(PoseStack poseStack, SubmitNodeCollector collector, HumanoidModel<?> model, int color, float ticks) {
-        float loop = (ticks / 16.0F) % 1.0F;
-        flame(poseStack, collector, model.body, BACK, loop, color, 11.0 / 16, 5.6 / 16, 0.62, 0.8);
-        flame(poseStack, collector, model.rightLeg, BOOTS, loop, color, 11.5 / 16, 0, 0.5, 0.9);
-        flame(poseStack, collector, model.leftLeg, BOOTS, (loop + 0.375F) % 1.0F, color, 11.5 / 16, 0, 0.5, 0.9);
+    /**
+     * Where the flames leave each tier's pack, in model pixels on the body bone: sideways from the middle, down from the neck,
+     * and out behind the back. Taken from the pack geometry in scripts/armor_models.py.
+     */
+    private static float[] nozzle(ArmorTier tier) {
+        return switch (tier) {
+            case SPARK -> new float[] {1.8F, 9.4F, 3.6F};
+            case ARC -> new float[] {2.55F, 10.3F, 4.65F};
+            case STORM -> new float[] {2.85F, 9.4F, 4.7F};
+            case SINGULARITY -> new float[] {2.75F, 8.0F, 5.25F};
+        };
     }
 
-    /** Two crossed panes hanging from a point on a bone. Model space has y down and the back at +z. */
-    private static void flame(PoseStack poseStack, SubmitNodeCollector collector, ModelPart bone, Sheet sheet, float progress,
-            int color, double top, double back, double width, double height) {
+    /** One flame on each pack nozzle and each boot, drawn in the bone's own space so it moves with it. */
+    static void thrusters(PoseStack poseStack, SubmitNodeCollector collector, HumanoidModel<?> model, ItemStack chest, int color,
+            float ticks) {
+        if (chest.getItem() instanceof ArcArmorItem armor) {
+            float[] at = nozzle(armor.tier());
+            for (int side = -1; side <= 1; side += 2) {
+                flame(poseStack, collector, model.body, color, ticks, side + 1, side * at[0], at[1], at[2], 0.3, 0.72);
+            }
+        }
+        flame(poseStack, collector, model.rightLeg, color, ticks, 4, 0, 11.6F, 0, 0.42, 0.9);
+        flame(poseStack, collector, model.leftLeg, color, ticks, 7, 0, 11.6F, 0, 0.42, 0.9);
+    }
+
+    /**
+     * A flame hanging from a point on a bone (model pixels, y down), turned about its own length to face the camera so it is
+     * one flame from any side. It plays its frames and flickers in length; {@code phase} keeps neighbors out of step.
+     */
+    private static void flame(PoseStack poseStack, SubmitNodeCollector collector, ModelPart bone, int color, float ticks,
+            int phase, float x, float y, float z, double width, double length) {
         poseStack.pushPose();
         bone.translateAndRotate(poseStack);
-        Vec3 center = new Vec3(0, top + height / 2, back);
-        Vec3 down = new Vec3(0, height / 2, 0);
-        quad(poseStack, collector, sheet, progress, color, center, new Vec3(width / 2, 0, 0), down);
-        quad(poseStack, collector, sheet, progress, color, center, new Vec3(0, 0, width / 2), down);
+        float progress = ((ticks + phase * 2.3F) / 8.0F) % 1.0F;
+        float height = (float) (length * (1 + 0.14 * Mth.sin(ticks * 0.9F + phase) + 0.07 * Mth.sin(ticks * 2.3F + phase * 2)));
+        int frame = Math.min(BOOTS.frames() - 1, (int) (progress * BOOTS.frames()));
+        float u0 = frame / (float) BOOTS.frames(), u1 = (frame + 1) / (float) BOOTS.frames();
+        collector.submitCustomGeometry(poseStack, RenderTypes.eyes(BOOTS.texture()), (pose, buffer) -> {
+            Vector3f top = new Vector3f(x / 16, y / 16, z / 16);
+            Vector3f camera = new Matrix4f(pose.pose()).invert().transformPosition(new Vector3f());
+            Vector3f right = new Vector3f(camera.z - top.z, 0, top.x - camera.x);
+            if (right.lengthSquared() < 1.0E-8F) {
+                right.set(1, 0, 0);
+            }
+            right.normalize((float) (width / 2));
+            float[][] corners = {
+                    {top.x - right.x, top.y, top.z - right.z, u0, 0}, {top.x - right.x, top.y + height, top.z - right.z, u0, 1},
+                    {top.x + right.x, top.y + height, top.z + right.z, u1, 1}, {top.x + right.x, top.y, top.z + right.z, u1, 0}};
+            for (int i = 0; i < 4; i++) {
+                float[] c = corners[i];
+                vertex(pose, buffer, new Vec3(c[0], c[1], c[2]), c[3], c[4], color);
+            }
+            for (int i = 3; i >= 0; i--) {
+                float[] c = corners[i];
+                vertex(pose, buffer, new Vec3(c[0], c[1], c[2]), c[3], c[4], color);
+            }
+        });
         poseStack.popPose();
     }
 

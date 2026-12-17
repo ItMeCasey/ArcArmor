@@ -21,6 +21,8 @@ public record EffectPayload(int entity, int kind, Vec3 direction, float size) im
     public static final int SHIELD_BREAK = 1;
     public static final int PUSHBACK = 2;
     public static final int THRUST = 3;
+    /** The shield is taking fire: nothing to draw, but the wearer's camera should not flinch. */
+    public static final int STEADY = 4;
     private static final double RANGE = 64;
 
     public static final Type<EffectPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("arcarmor", "effect"));

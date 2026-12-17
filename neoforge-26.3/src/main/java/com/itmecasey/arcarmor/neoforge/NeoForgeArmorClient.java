@@ -42,6 +42,13 @@ public final class NeoForgeArmorClient {
 
     @EventBusSubscriber(modid = ArcArmor.MODID, value = Dist.CLIENT)
     public static final class Poses {
+        /** A hit can land between ticks, so the flinch is also cleared before every frame. */
+        // core-bypass: Core has no frame events
+        @SubscribeEvent
+        public static void frame(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre event) {
+            com.itmecasey.arcarmor.client.ArmorEffects.steady(net.minecraft.client.Minecraft.getInstance());
+        }
+
         /** In flight the legs hang straight; the walk cycle is for the ground. */
         // core-bypass: Core has no entity render events
         @SubscribeEvent

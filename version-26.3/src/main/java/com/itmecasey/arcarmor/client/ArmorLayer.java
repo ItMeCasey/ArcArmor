@@ -66,7 +66,7 @@ public class ArmorLayer<S extends HumanoidRenderState, M extends HumanoidModel<S
             }
         }
         if (state instanceof AvatarRenderState avatar && ArmorEffects.thrusting(avatar.id)) {
-            ArmorEffects.thrusters(poseStack, collector, getParentModel(), 0xFF000000 | color, state.ageInTicks);
+            ArmorEffects.thrusters(poseStack, collector, getParentModel(), state.chestEquipment, 0xFF000000 | color, state.ageInTicks);
         }
     }
 

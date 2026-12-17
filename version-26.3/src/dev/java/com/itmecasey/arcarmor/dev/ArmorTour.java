@@ -305,6 +305,13 @@ public final class ArmorTour {
     private static void todo() {
         var pieces = com.itmecasey.arcarmor.client.HudPosition.Part.PIECES;
         var shield = com.itmecasey.arcarmor.client.HudPosition.Part.SHIELD;
+        // what each frame is drawn with, not just what a tick sees
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) -> {
+            var self = Minecraft.getInstance().player;
+            if (self != null) {
+                flinch = Math.max(flinch, self.hurtTime);
+            }
+        });
         BarelyCoreClient.tick(minecraft -> {
             if (minecraft.player == null) {
                 return;
@@ -393,6 +400,7 @@ public final class ArmorTour {
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
         });
         shot(80, "todo_flight_back");
+        shot(3, "todo_flight_back_2");
         then(5, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT));
         shot(40, "todo_flight_front");
         then(20, () -> {

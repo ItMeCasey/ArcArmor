@@ -25,7 +25,7 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
     private static final int[] COLORS = {0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52,
             0x9D9D97, Worn.DEFAULT_COLOR, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
 
-    /** Core's picker has its own cyan and a faint selection border: show ours, and ring the chosen swatch. */
+    /** Core's picker has its own cyan and a faint selection border: show ours, and turn the chosen swatch's border green. */
     @Override
     public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
@@ -36,9 +36,7 @@ public class ArmorSettingsScreen extends CoreContainerScreen<ArmorSettingsMenu> 
         int chosen = swatch();
         if (chosen >= 0) {
             int x = picker.getX() + chosen % 8 * 13, y = picker.getY() + chosen / 8 * 13;
-            canvas.outline(x - 2, y - 2, 16, 16, 0xFF000000);
-            canvas.outline(x - 1, y - 1, 14, 14, 0xFFFFFFFF);
-            canvas.outline(x, y, 12, 12, 0xFFFFFFFF);
+            canvas.outline(x, y, 12, 12, 0xFF3FD35A);
         }
     }
 
