@@ -9,7 +9,7 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] NeoForge 26.3 module builds on Barely Core with unit tests and a self test (w:2)
 - [x] Local repository, license and readme (w:1)
 - [x] GitHub repository (w:1)
-- [~] CI and release workflows: written on the shared mod-ci, waiting for repository secrets and a first run (w:2)
+- [~] CI and release workflows: build CI green on all 17, release workflow not run yet (w:2)
 
 ## Armor core
 - [x] Arc Driller support for worn chip slots (its existing ArcTool API was enough) (w:1)
@@ -55,5 +55,5 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] Showcase world for trying every feature, scripts/showcase.sh (w:1)
 - [x] Casey plays the NeoForge 26.3 build (w:2)
 - [x] Ports: all 17 builds (NeoForge, Forge and Fabric on 26.4, 26.3, 26.2, 26.1.2 and 1.21.1; Forge and Fabric on 1.20.1), checked in game locally (w:5)
-- [ ] Arc Driller 2026.12.12 released (addon support on every version), then CI green on all 17 (w:2)
+- [x] Arc Driller 2026.12.13 released (addon support on every version) and CI green on all 17 (w:2)
 - [ ] First CurseForge beta (w:2)
