@@ -8,7 +8,10 @@ public final class DevEntry {
         if (!client && Boolean.getBoolean("arcarmor.selftest")) {
             SelfTest.install();
         }
-        if (client && System.getenv("ARCARMOR_SHOTS") != null) {
+        String shots = System.getenv("ARCARMOR_SHOTS");
+        if (client && (System.getenv("ARCARMOR_SHOWCASE") != null || "showcase".equals(shots))) {
+            Showcase.install();
+        } else if (client && shots != null) {
             ArmorTour.install();
         }
     }

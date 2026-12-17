@@ -52,5 +52,6 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] Branding and listing text (w:2)
 - [x] Wiki built, including Compatibility and Scripting pages (w:3)
 - [x] Wiki live (w:1)
+- [x] Showcase world for trying every feature, scripts/showcase.sh (w:1)
 - [ ] Casey plays the NeoForge 26.3 build (w:2)
 - [ ] First CurseForge beta (w:2)
