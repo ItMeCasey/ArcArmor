@@ -22,3 +22,23 @@ art/source/
 
 # old local dependency jars
 */libs/
+
+# Build, IDE, and runtime outputs
+bin/
+*.launch
+
+# Agent worktrees, scratchpads, temp scripts, and review artifacts
+.claude/
+worktrees/
+local-maven/
+scratch/
+scratchpad/
+tmp/
+temp/
+*.tmp
+*.bak
+*_tmp.py
+*_scratch.py
+docs/frames/
+frames/
+sound-review/
