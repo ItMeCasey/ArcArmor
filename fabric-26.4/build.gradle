@@ -104,5 +104,4 @@ dependencies {
     // -PdrillerJar=<path> builds against a local Arc Driller jar, before that version is on the Maven
     if (project.hasProperty('drillerJar')) implementation files(project.property('drillerJar'))
     else implementation 'com.itmecasey:arcdriller:26.4-fabric-2026.12.13'
-    include 'com.itmecasey:barelycore:26.4-fabric-2026.12.8'
 }

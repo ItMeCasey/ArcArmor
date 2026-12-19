@@ -104,5 +104,4 @@ def devMods = (project.findProperty('devMods') ?: '').toString().split(',').coll
 dependencies {
     modImplementation 'com.itmecasey:barelycore:1.21.1-fabric-2026.12.8'
     modImplementation 'com.itmecasey:arcdriller:1.21.1-fabric-2026.12.13'
-    include 'com.itmecasey:barelycore:1.21.1-fabric-2026.12.8'
 }
