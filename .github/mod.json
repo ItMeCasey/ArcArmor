@@ -1,7 +1,6 @@
 {
   "id": "arcarmor",
   "name": "Arc Armor",
-  "maven": false,
   "checks": [
     "python scripts/check_core_usage.py"
   ],
