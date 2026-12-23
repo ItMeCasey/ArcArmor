@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-16
+Updated: 2026-12-23
 Summary: Arc Armor 2026.12.3 is released as a beta on all 17 builds, waiting for CurseForge moderation.
 Spend: ElevenLabs sound effects, 24 credits
 
@@ -57,3 +57,4 @@ Spend: ElevenLabs sound effects, 24 credits
 - [x] Ports: all 17 builds (NeoForge, Forge and Fabric on 26.4, 26.3, 26.2, 26.1.2 and 1.21.1; Forge and Fabric on 1.20.1), checked in game locally (w:5)
 - [x] Arc Driller 2026.12.13 released (addon support on every version) and CI green on all 17 (w:2)
 - [x] First CurseForge beta, 2026.12.3 on all 17 builds (w:2)
+- [~] Release the empty equipment asset fix for 26.x (fixed locally, waiting for Casey) (w:1)
